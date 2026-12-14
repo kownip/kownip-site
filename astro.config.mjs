@@ -24,6 +24,7 @@ export default defineConfig({
         './src/styles/docs.css',
       ],
       components: {
+        Header: './src/components/docs/Header.astro',
         ThemeProvider: './src/components/docs/ThemeProvider.astro',
         ThemeSelect: './src/components/docs/ThemeSelect.astro',
         TableOfContents: './src/components/docs/TableOfContents.astro',

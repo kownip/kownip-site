@@ -84,15 +84,13 @@ body::before {
 /* header: the floating glass bar */
 header.header { border: 0; background: transparent; }
 header.header > .header {
-  padding: 0 12px 0 8px; border-radius: var(--radius-chrome);
+  border-radius: var(--radius-chrome);
   background: var(--glass-bar);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge), 0 16px 40px -20px rgba(0, 0, 0, 0.6);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header.header > .header { background: var(--glass-bar-fallback); } }
 @media (prefers-reduced-transparency: reduce) { header.header > .header { background: var(--glass-bar-fallback); } }
-.site-title img { height: 44px; }
-.social-icons::after { border-inline-end-color: var(--glass-line); }
 
 /* search: kow's pill */
 site-search button[data-open-modal] {
@@ -198,11 +196,15 @@ starlight-toc a[aria-current='true'] { color: var(--accent); }
 
 :focus-visible { outline-color: var(--accent); }
 
-/* the phone's menu button: a glass pill beside the bar, not a white disc */
+/* the phone's menu button: a square of the same glass as the bar, the bar's height, beside it */
+@media (max-width: 49.99rem) {
+  :root, :root[data-theme='dark'] { --sl-menu-button-size: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y)); }
+  .sl-menu-button { display: grid; place-items: center; }
+}
 .sl-menu-button {
-  border-radius: var(--radius-control) !important;
+  border-radius: var(--radius-chrome) !important;
   background: var(--glass-bar); color: var(--text);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge) !important;
+  box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge), 0 16px 40px -20px rgba(0, 0, 0, 0.6) !important;
 }
 .sl-menu-button:has(~ :popover-open) { background: #fff; color: #000; }

@@ -9,6 +9,7 @@ import homePhone from '../assets/screens/home-phone.png'
 import homeTv from '../assets/screens/home-tv.png'
 import titleMovie from '../assets/screens/title-movie.jpg'
 import library from '../assets/screens/library.jpg'
+import GetKownip from '../components/GetKownip.astro'
 
 const install = '/docs/getting-started/install/'
 
@@ -89,14 +90,7 @@ const faq = [
         <span>GitHub</span>
       </a>
     </nav>
-    <a class="get" href={install}>
-      <svg viewBox="0 0 120 120" width="16" height="16" aria-hidden="true">
-        <defs><linearGradient id="get-chev" gradientUnits="userSpaceOnUse" x1="19" y1="18" x2="73" y2="102"><stop offset="0" style="stop-color: var(--logo-1)" /><stop offset=".5" style="stop-color: var(--logo-2)" /><stop offset="1" style="stop-color: var(--logo-3)" /></linearGradient></defs>
-        <path class="chev" d="M31.75 28.25L63.5 60L31.75 91.75" fill="none" stroke="url(#get-chev)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="80" y="18" width="16" height="84" rx="8" fill="currentColor" />
-      </svg>
-      Get kownip
-    </a>
+    <GetKownip />
   </header>
 
   <main id="main">
@@ -306,22 +300,6 @@ const faq = [
   .bar nav a:hover { color: var(--text); background: var(--glass-row-hover); }
   .bar nav a { display: inline-flex; align-items: center; gap: 8px; }
 
-  /* Get kownip: kow's primary action (the white Play pill), sized for the bar, led by the logo's skip mark */
-  .get {
-    display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 16px;
-    border-radius: var(--radius-control); background: #fff; color: #000;
-    font-size: 15.5px; font-weight: 650; text-decoration: none; white-space: nowrap;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 8px 24px -12px color-mix(in srgb, var(--accent) 70%, transparent);
-    transition: background-color var(--dur-fast) var(--ease-soft), box-shadow var(--dur-base) var(--ease-out), scale var(--dur-fast) var(--ease-soft);
-  }
-  .get svg { flex: none; overflow: visible; }
-  .get:hover { background: #ececec; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 10px 28px -10px color-mix(in srgb, var(--accent) 90%, transparent); }
-  .get:active { scale: 0.97; }
-  @media (prefers-reduced-motion: no-preference) {
-    .get .chev { transition: translate var(--dur-base) var(--ease-overshoot); }
-    .get:hover .chev { translate: 22px 0; } /* SVG units: about 3px at 16px */
-  }
-
   /* hero: centred copy; the device below carries the picture */
   .hero { text-align: center; padding-block: clamp(64px, 11vh, 128px) clamp(40px, 6vh, 72px); display: grid; justify-items: center; }
   .state { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--muted); margin-bottom: 28px; }
@@ -491,7 +469,6 @@ const faq = [
     .bar { gap: 6px; }
     .bar nav a { padding: 8px 10px; }
     .bar .gh span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .get { padding: 0 16px 0 14px; gap: 8px; }
     .points { grid-template-columns: 1fr; }
     .seg button { padding: 0 14px; }
   }

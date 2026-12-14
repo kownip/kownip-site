@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kownip: your films, as they are</title>
+<meta name="description" content="kownip is a self-hosted media server that streams the files on your own drives without re-encoding them.">
+<link rel="preload" href="../shared/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/kow-tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --paper: #e6e6e6; --ink: #000; --g: 12px; --m: clamp(16px, 3vw, 40px); }
+  body { font-size: 17px; }
+  .frame { width: min(100% - 2 * var(--m), 1360px); margin-inline: auto; }
+
+  /* the stripe: alternating ink and paper bars, the label's one ornament */
+  .stripe { display: flex; height: 56px; overflow: hidden; }
+  .stripe i { flex: 0 0 28px; background: var(--ink); }
+  .stripe i:nth-child(even) { background: var(--paper); }
+
+  /* hero: the label beside the projection room */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); padding: var(--g); min-height: 100svh; }
+  .label { background: var(--paper); color: var(--ink); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .label .inner { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px 40px 32px; gap: 28px; }
+  .wm { font-weight: 800; font-size: 64px; letter-spacing: -0.06em; line-height: 1; }
+  .hero h1 { font-weight: 300; font-size: clamp(40px, 3.6vw, 56px); line-height: 1.05; letter-spacing: -0.03em; }
+  .hero .lede { font-size: 18px; max-width: 36ch; }
+  .btn.ink { background: var(--ink); color: var(--paper); }
+  .btn.ink:hover { background: #222; }
+  .label .links { display: flex; gap: 28px; justify-content: center; padding: 0 24px 28px; font-size: 16px; }
+  .label .links a { text-decoration-color: rgba(0,0,0,.35); text-underline-offset: 4px; }
+  .room { position: sticky; top: var(--g); height: calc(100svh - 2 * var(--g)); border-radius: 16px; overflow: hidden; margin: 0; }
+  .room img { width: 100%; height: 100%; object-fit: cover; }
+  .room figcaption { position: absolute; left: 20px; bottom: 18px; font-size: 13px; color: #fff; background: rgba(0,0,0,.55); padding: 6px 10px; border-radius: 8px; }
+
+  /* the live label: one file, its tracks, and whether this browser plays it as it is */
+  .plate { display: grid; grid-template-columns: 1fr 1fr; min-height: 88svh; padding-block: clamp(120px, 12vw, 200px) clamp(96px, 10vw, 160px); gap: 40px; }
+  .plate figure { margin: 0; position: relative; aspect-ratio: 1; background: #0d0d0d; border-radius: 16px; overflow: hidden; }
+  .plate figure img { width: 100%; height: 100%; object-fit: cover; transition: opacity 400ms var(--ease-out); }
+  .plate .side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs button { font: inherit; font-size: 17px; border: 0; cursor: pointer; padding: 0 18px; min-height: 44px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+  .tabs button[aria-selected=true] { background: var(--text); color: #000; font-weight: 600; }
+  .plate h2 { font-size: clamp(32px, 3vw, 44px); letter-spacing: -0.03em; line-height: 1.05; }
+  .plate .desc { margin-top: 20px; max-width: 40ch; color: var(--muted); }
+  .can { background: var(--paper); color: var(--ink); border-radius: 16px; padding: 24px 28px 0; overflow: hidden; }
+  .can dl { margin: 0; display: grid; gap: 10px; font-variant-numeric: tabular-nums; }
+  .can div { display: flex; align-items: baseline; gap: 10px; }
+  .can dt { font-weight: 600; }
+  .can dd { margin: 0; text-align: right; }
+  .can .lead { flex: 1; border-bottom: 4px dotted rgba(0,0,0,.45); transform: translateY(-4px); min-width: 24px; }
+  .verdict { margin: 22px -28px 0; padding: 14px 28px; background: var(--ink); color: var(--paper); font-weight: 600; }
+  .verdict span { display: block; font-weight: 400; color: #cfcfcf; font-size: 15.5px; margin-top: 2px; }
+  .verdict.ok b { color: var(--accent); }
+  .verdict.no b { color: var(--warning); }
+
+  /* a full-width band: one film from the sample library, shown large */
+  .band { margin: 0; padding-inline: var(--g); }
+  .band img { width: 100%; height: min(78svh, 900px); object-fit: cover; border-radius: 16px; }
+  .band figcaption { width: min(100% - 2 * var(--m), 1360px); margin: 14px auto 0; font-size: 16px; color: var(--muted); }
+
+  /* what's included, set as a printed menu on a moss field */
+  .menu-field { background: var(--accent); color: var(--ink); padding-block: clamp(120px, 12vw, 200px); }
+  .menu-field .frame { display: grid; grid-template-columns: 1fr minmax(0, 600px); gap: 64px; align-items: start; }
+  .menu-field .intro h2 { font-size: clamp(44px, 4.4vw, 68px); letter-spacing: -0.04em; line-height: 1; font-weight: 800; }
+  .menu-field .intro p { margin-top: 24px; max-width: 32ch; font-size: 19px; }
+  .sheet { background: var(--paper); padding: 56px 48px; --s: 14px;
+    clip-path: polygon(0 var(--s), 5% 0, 10% var(--s), 15% 0, 20% var(--s), 25% 0, 30% var(--s), 35% 0, 40% var(--s), 45% 0, 50% var(--s), 55% 0, 60% var(--s), 65% 0, 70% var(--s), 75% 0, 80% var(--s), 85% 0, 90% var(--s), 95% 0, 100% var(--s), 100% calc(100% - var(--s)), 95% 100%, 90% calc(100% - var(--s)), 85% 100%, 80% calc(100% - var(--s)), 75% 100%, 70% calc(100% - var(--s)), 65% 100%, 60% calc(100% - var(--s)), 55% 100%, 50% calc(100% - var(--s)), 45% 100%, 40% calc(100% - var(--s)), 35% 100%, 30% calc(100% - var(--s)), 25% 100%, 20% calc(100% - var(--s)), 15% 100%, 10% calc(100% - var(--s)), 5% 100%, 0 calc(100% - var(--s))); }
+  .sheet h3 { font-size: 20px; font-weight: 700; margin-top: 44px; }
+  .sheet h3:first-child { margin-top: 0; }
+  .sheet ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 18px; }
+  .sheet .item { display: flex; align-items: baseline; gap: 10px; font-size: 19px; }
+  .sheet .item .lead { flex: 1; border-bottom: 4px dotted rgba(0,0,0,.4); transform: translateY(-5px); min-width: 24px; }
+  .sheet .item b { font-weight: 600; }
+  .sheet small { display: block; font-size: 15.5px; color: #333; max-width: 34ch; margin-top: 2px; }
+
+  /* an evening's setup, printed as a slip */
+  .setup { padding-block: clamp(120px, 12vw, 200px); }
+  .setup .frame { display: grid; grid-template-columns: 5fr 1fr 5fr; align-items: start; }
+  .setup h2 { font-size: clamp(40px, 4.4vw, 68px); letter-spacing: -0.04em; line-height: 1; font-weight: 800; }
+  .setup .intro p { margin-top: 24px; max-width: 30ch; font-size: 19px; }
+  .setup .intro figure { margin: 48px 0 0; border-radius: 16px; overflow: hidden; }
+  .setup .intro figure img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .setup .intro figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .slip { grid-column: 3; background: var(--paper); color: var(--ink); padding: 32px 32px 0; font-variant-numeric: tabular-nums; --z: 12px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--z)), 95% 100%, 90% calc(100% - var(--z)), 85% 100%, 80% calc(100% - var(--z)), 75% 100%, 70% calc(100% - var(--z)), 65% 100%, 60% calc(100% - var(--z)), 55% 100%, 50% calc(100% - var(--z)), 45% 100%, 40% calc(100% - var(--z)), 35% 100%, 30% calc(100% - var(--z)), 25% 100%, 20% calc(100% - var(--z)), 15% 100%, 10% calc(100% - var(--z)), 5% 100%, 0 calc(100% - var(--z))); }
+  .slip h3 { font-size: 17px; font-weight: 700; margin-top: 28px; }
+  .slip h3:first-child { margin-top: 0; }
+  .slip .row { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+  .slip .row .lead { flex: 1; border-bottom: 4px dotted rgba(0,0,0,.4); transform: translateY(-4px); min-width: 24px; }
+  .slip .total { margin: 28px -32px 0; padding: 0 32px; height: 52px; display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: var(--paper); font-weight: 600; }
+  .slip .pad { height: 28px; }
+
+  /* footer: the name first, ways in under it */
+  footer { background: var(--surface); overflow: hidden; padding-top: 72px; }
+  footer .name { font-weight: 800; font-size: 22vw; letter-spacing: -0.07em; line-height: 0.8; margin-left: -0.04em; }
+  footer .row { display: grid; grid-template-columns: 5fr 1fr 6fr; padding-block: 72px 0; }
+  footer .ways { display: grid; gap: 6px; }
+  footer .ways a { font-size: clamp(26px, 2.4vw, 34px); color: var(--accent); text-decoration: none; letter-spacing: -0.02em; }
+  footer .ways a:hover { text-decoration: underline; }
+  footer .cols { grid-column: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 16px; }
+  footer .cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  footer .cols a { text-decoration: none; color: var(--muted); }
+  footer .cols a:hover { color: var(--text); }
+  footer .cols h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+  footer .legal { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-block: 96px 32px; font-size: 16px; color: var(--muted); }
+  footer .legal p { max-width: 70ch; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .room { position: relative; top: 0; height: 26svh; order: -1; }
+    .room figcaption { display: none; }
+    .label .inner { padding: 32px 20px 24px; gap: 16px; }
+    .hero .lede { font-size: 16px; }
+    .label { margin-top: -24px; position: relative; }
+    .stripe { height: 28px; }
+    .stripe i { flex-basis: 20px; }
+    .wm { font-size: 36px; }
+    .hero h1 { font-size: 8vw; }
+    .plate { grid-template-columns: 1fr; padding-block: 96px; }
+    .menu-field .frame, .setup .frame { grid-template-columns: 1fr; gap: 40px; }
+    .slip { grid-column: 1; }
+    .sheet { padding: 40px 20px; }
+    .sheet .item { font-size: 17px; }
+    footer .row { grid-template-columns: 1fr; gap: 40px; }
+    footer .cols { grid-column: 1; grid-template-columns: 1fr 1fr; }
+    footer .legal { flex-direction: column; }
+  }
+  @media (max-width: 480px) { .hero h1 { font-size: 9.5vw; } .label .links { flex-wrap: wrap; gap: 12px 20px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rise { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+    .js .rise.in { opacity: 1; transform: none; }
+    .room img { animation: drift 24s var(--ease-in-out) infinite alternate; }
+    @keyframes drift { to { transform: scale(1.06) translateY(-1.5%); } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="label">
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="inner">
+        <span class="wm">kownip</span>
+        <h1 id="h1">Your films,<br>as they are.</h1>
+        <p class="lede">A self-hosted media server that streams the files on your own drives without re-encoding them. What you ripped is what you watch.</p>
+        <a class="btn ink" href="/docs/getting-started/install/">Read the install guide</a>
+      </div>
+      <nav class="links" aria-label="Main"><a href="/docs/">User guide</a><a href="/docs/dev/">Developers</a><a href="https://github.com/kownip">GitHub</a></nav>
+    </div>
+    <figure class="room">
+      <img src="../assets/projector-running.jpg" width="1536" height="2048" alt="A 35mm projector running, its reel spinning above the lamp house" fetchpriority="high">
+      <figcaption>A projection booth. kownip is the same job, at home.</figcaption>
+    </figure>
+  </section>
+
+  <section class="frame plate" aria-labelledby="plate-h">
+    <figure class="rise"><img id="poster" src="../assets/metropolis-poster.jpg" width="1008" height="1328" alt="Metropolis poster by Boris Bilinski"></figure>
+    <div class="side">
+      <div class="tabs rise" style="--i:1" role="tablist" aria-label="Sample files">
+        <button role="tab" aria-selected="true" data-f="0">Metropolis</button>
+        <button role="tab" aria-selected="false" data-f="1">Night of the Living Dead</button>
+        <button role="tab" aria-selected="false" data-f="2">A Trip to the Moon</button>
+      </div>
+      <div class="rise" style="--i:2">
+        <h2 id="plate-h">Will it play here?</h2>
+        <p class="desc">Pick a file. This label reads its tracks the way kownip does, then asks the browser you're using right now whether it can play them without a re-encode.</p>
+      </div>
+      <div class="can rise" style="--i:3" role="tabpanel" aria-live="polite">
+        <dl id="tracks"></dl>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+  </section>
+
+  <figure class="band rise"><img src="../assets/caligari-poster.jpg" width="1920" height="1428" alt="Lithograph poster for The Cabinet of Dr. Caligari: a fairground booth and a man in a top hat" loading="lazy"><figcaption>The Cabinet of Dr. Caligari, 1920. Stahl and Arpke's poster, in the sample library.</figcaption></figure>
+  <div style="height: clamp(96px, 10vw, 160px)"></div>
+
+  <section class="menu-field" aria-labelledby="menu-h">
+    <div class="frame">
+      <div class="intro rise">
+        <h2 id="menu-h">What's on the menu</h2>
+        <p>Everything kownip does today, and what is still being built.</p>
+      </div>
+      <div class="sheet rise" style="--i:1">
+        <h3>Your library</h3>
+        <ul>
+          <li><div class="item"><b>Folder scanning</b><span class="lead"></span><span>automatic</span></div><small>Point it at a folder; new files appear on their own.</small></li>
+          <li><div class="item"><b>Posters and cast</b><span class="lead"></span><span>TMDB, TVDB</span></div><small>Matched from the file and folder names.</small></li>
+          <li><div class="item"><b>Several servers</b><span class="lead"></span><span>one library</span></div><small>The attic machine and the basement one, side by side.</small></li>
+        </ul>
+        <h3>Playback</h3>
+        <ul>
+          <li><div class="item"><b>Original quality</b><span class="lead"></span><span>no re-encode</span></div><small>MKV, MP4 and WebM remuxed on the fly to HLS or DASH.</small></li>
+          <li><div class="item"><b>Every track</b><span class="lead"></span><span>kept</span></div><small>All audio languages and subtitles, image subtitles too.</small></li>
+          <li><div class="item"><b>Transcoding</b><span class="lead"></span><span>if you turn it on</span></div><small>For the odd screen that can't play the original.</small></li>
+        </ul>
+        <h3>Screens</h3>
+        <ul>
+          <li><div class="item"><b>Web app</b><span class="lead"></span><span>any browser</span></div></li>
+          <li><div class="item"><b>iPhone and iPad</b><span class="lead"></span><span>in progress</span></div></li>
+          <li><div class="item"><b>Apple TV</b><span class="lead"></span><span>later</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="setup" aria-labelledby="setup-h">
+    <div class="frame">
+      <div class="intro rise">
+        <h2 id="setup-h">One evening's setup</h2>
+        <p>Install the server on the machine that holds your films, tell it where they are, and press play.</p>
+        <figure><img src="../assets/film-can.jpg" width="1920" height="1256" alt="A closed 35mm film can" loading="lazy"><figcaption>A 35mm film can. Yours are folders.</figcaption></figure>
+      </div>
+      <div class="slip rise" style="--i:1">
+        <h3>Before dinner</h3>
+        <div class="row"><span>Install the server</span><span class="lead"></span><span>10 min</span></div>
+        <div class="row"><span>Create your account</span><span class="lead"></span><span>1 min</span></div>
+        <h3>After dinner</h3>
+        <div class="row"><span>Add a library folder</span><span class="lead"></span><span>2 min</span></div>
+        <div class="row"><span>First scan, 500 films</span><span class="lead"></span><span>15 min</span></div>
+        <div class="row"><span>Posters and cast arrive</span><span class="lead"></span><span>meanwhile</span></div>
+        <h3>Later</h3>
+        <div class="row"><span>Open it on the TV or phone</span><span class="lead"></span><span>1 min</span></div>
+        <div class="total"><span>Your library, every screen</span><span>29 min</span></div>
+        <div class="pad"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer aria-labelledby="foot-h">
+  <h2 id="foot-h" class="sr-only">kownip</h2>
+  <div class="frame">
+    <p class="name" aria-hidden="true">kownip</p>
+    <div class="row">
+      <div class="ways">
+        <a href="/docs/getting-started/install/">Install</a>
+        <a href="https://github.com/kownip">GitHub</a>
+        <a href="mailto:hello@kownip.com">hello@kownip.com</a>
+      </div>
+      <div class="cols">
+        <div><h3>Use it</h3><ul><li><a href="/docs/">User guide</a></li><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/configuration/">Configuration</a></li></ul></div>
+        <div><h3>Build on it</h3><ul><li><a href="/docs/dev/">Developer docs</a></li><li><a href="/docs/dev/api/">API</a></li><li><a href="/docs/dev/architecture/overview/">Architecture</a></li></ul></div>
+        <div><h3>Project</h3><ul><li><a href="https://github.com/kownip">Source</a></li><li><a href="#">Changelog</a></li></ul></div>
+      </div>
+    </div>
+    <div class="legal">
+      <p>kownip is pre-alpha. Sample library: public-domain films. Pictures from Wikimedia Commons: "Projector running" (CC BY-SA 2.0), "35mm film can" (CC BY-SA 2.0), Metropolis poster by Boris Bilinski, Night of the Living Dead poster, A Trip to the Moon frame (public domain).</p>
+      <a href="#h1">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  document.documentElement.classList.add('js')
+  const v = document.createElement('video')
+  const can = t => (window.MediaSource && MediaSource.isTypeSupported(t)) || v.canPlayType(t) !== ''
+  const files = [
+    { name: 'Metropolis (1927).mkv', img: 'metropolis-poster.jpg', alt: 'Metropolis poster by Boris Bilinski', size: '14.6 GB',
+      video: ['H.264 1080p', 'video/mp4; codecs="avc1.640028"'],
+      audio: [['FLAC 2.0, score', 'audio/mp4; codecs="flac"'], ['AAC 2.0, commentary', 'audio/mp4; codecs="mp4a.40.2"']], subs: 'English, German, French' },
+    { name: 'Night of the Living Dead (1968).mkv', img: 'notld-poster.jpg', alt: 'Night of the Living Dead poster', size: '31.2 GB',
+      video: ['HEVC 2160p', 'video/mp4; codecs="hvc1.1.6.L153.B0"'],
+      audio: [['DTS-HD MA 2.0', 'audio/mp4; codecs="dtsh"'], ['AC3 2.0', 'audio/mp4; codecs="ac-3"']], subs: 'English (image), Spanish' },
+    { name: 'A Trip to the Moon (1902).webm', img: 'trip-moon.jpg', alt: 'The rocket lodged in the moon’s eye', size: '0.4 GB',
+      video: ['AV1 1080p', 'video/mp4; codecs="av01.0.08M.08"'],
+      audio: [['Opus 2.0, score', 'audio/mp4; codecs="opus"']], subs: 'English' },
+  ]
+  const tracks = document.getElementById('tracks'), verdict = document.getElementById('verdict'), poster = document.getElementById('poster')
+  const row = (k, val) => `<div><dt>${k}</dt><span class="lead"></span><dd>${val}</dd></div>`
+  function show(i) {
+    const f = files[i]
+    poster.src = '../assets/' + f.img; poster.alt = f.alt
+    tracks.innerHTML = row('File', f.name) + row('Video', f.video[0]) + f.audio.map((a, n) => row(n ? '' : 'Audio', a[0])).join('') + row('Subtitles', f.subs) + row('Size', f.size)
+    const vOk = can(f.video[1]), aOk = f.audio.filter(a => can(a[1]))
+    verdict.className = 'verdict ' + (vOk && aOk.length ? 'ok' : 'no')
+    verdict.innerHTML = !vOk ? `<b>Not as it is, here.</b><span>This browser can't decode ${f.video[0].split(' ')[0]}. Turn on transcoding, or watch in the app.</span>`
+      : aOk.length === f.audio.length ? `<b>Plays as it is, here.</b><span>Every track, untouched. Nothing is re-encoded.</span>`
+      : aOk.length ? `<b>Plays as it is, here.</b><span>With the ${aOk[0][0].split(',')[0]} track. The other audio track needs another screen.</span>`
+      : `<b>Picture yes, sound no.</b><span>This browser can't play any of the audio tracks as they are.</span>`
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.f === i)))
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => show(+b.dataset.f)))
+  show(0)
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -10% 0px' })
+  document.querySelectorAll('.rise').forEach(el => io.observe(el))
+</script>
+</body>
+</html>

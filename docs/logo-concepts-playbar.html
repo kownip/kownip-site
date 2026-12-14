@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo concepts, play and bar</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+figure{margin:0}
+.tile{border-radius:var(--radius,12px);padding:16px;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.meta{display:flex;gap:10px;align-items:center;margin-top:10px}
+.tile,.ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ico{width:36px;height:36px;border-radius:9px;flex:none}
+.wm{height:20px;aspect-ratio:292/100}
+figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+figcaption b{color:var(--foreground,CanvasText);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- shared wordmark: monoline, round caps -->
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" style="fill:var(--wa,currentColor)"/>
+  <circle cx="224" cy="12" r="6.5" style="fill:var(--wa,currentColor)"/>
+</symbol>
+
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="d-moss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6f58a"/><stop offset=".5" stop-color="#9fd35c"/><stop offset="1" stop-color="#1e9a96"/></linearGradient>
+<linearGradient id="h-moss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6f58a"/><stop offset=".5" stop-color="#9fd35c"/><stop offset="1" stop-color="#1e9a96"/></linearGradient>
+<linearGradient id="d-ocean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe6dc"/><stop offset=".5" stop-color="#5fb7e8"/><stop offset="1" stop-color="#3a62d6"/></linearGradient>
+<linearGradient id="h-ocean" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fe6dc"/><stop offset=".5" stop-color="#5fb7e8"/><stop offset="1" stop-color="#3a62d6"/></linearGradient>
+<linearGradient id="d-canyon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dc8a"/><stop offset=".5" stop-color="#f0b44c"/><stop offset="1" stop-color="#d74632"/></linearGradient>
+<linearGradient id="h-canyon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8dc8a"/><stop offset=".5" stop-color="#f0b44c"/><stop offset="1" stop-color="#d74632"/></linearGradient>
+<linearGradient id="d-nebula" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dccbff"/><stop offset=".5" stop-color="#b79cf2"/><stop offset="1" stop-color="#d24bb0"/></linearGradient>
+<linearGradient id="h-nebula" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dccbff"/><stop offset=".5" stop-color="#b79cf2"/><stop offset="1" stop-color="#d24bb0"/></linearGradient>
+<linearGradient id="d-blossom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4a2"/><stop offset=".5" stop-color="#f08fb0"/><stop offset="1" stop-color="#9a3ea0"/></linearGradient>
+<linearGradient id="h-blossom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc4a2"/><stop offset=".5" stop-color="#f08fb0"/><stop offset="1" stop-color="#9a3ea0"/></linearGradient>
+<linearGradient id="v5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b44c"/><stop offset="0.25" stop-color="#9fd35c"/><stop offset="0.5" stop-color="#5fb7e8"/><stop offset="0.75" stop-color="#b79cf2"/><stop offset="1" stop-color="#f08fb0"/></linearGradient>
+<mask id="mt"><path d="M28 26L72 60L28 94Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></mask>
+<clipPath id="cb"><rect x="80" y="18" width="16" height="84" rx="8"/></clipPath>
+<symbol id="p1" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M28 26L72 60L28 94Z" fill="url(#d-moss)" stroke="url(#d-moss)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="p2" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><g mask="url(#mt)"><path d="M80 60L20 14.0V32.4Z" fill="url(#h-canyon)"/><path d="M80 60L20 32.4V50.8Z" fill="url(#h-moss)"/><path d="M80 60L20 50.8V69.2Z" fill="url(#h-ocean)"/><path d="M80 60L20 69.2V87.6Z" fill="url(#h-nebula)"/><path d="M80 60L20 87.6V106.0Z" fill="url(#h-blossom)"/><path d="M80 60L20 32.4" stroke="#000" stroke-width="2"/><path d="M80 60L20 50.8" stroke="#000" stroke-width="2"/><path d="M80 60L20 69.2" stroke="#000" stroke-width="2"/><path d="M80 60L20 87.6" stroke="#000" stroke-width="2"/></g><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="p3" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M28 26L72 60L28 94Z" fill="url(#v5)" stroke="url(#v5)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="p4" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><g transform="translate(-34.0 0)"><path d="M46 30L74 60L46 90Z" fill="#000" stroke="#000" stroke-width="11" stroke-linejoin="round"/><path d="M46 30L74 60L46 90Z" fill="#f08fb0" stroke="#f08fb0" stroke-width="6" stroke-linejoin="round"/></g><g transform="translate(-25.5 0)"><path d="M46 30L74 60L46 90Z" fill="#000" stroke="#000" stroke-width="11" stroke-linejoin="round"/><path d="M46 30L74 60L46 90Z" fill="#b79cf2" stroke="#b79cf2" stroke-width="6" stroke-linejoin="round"/></g><g transform="translate(-17.0 0)"><path d="M46 30L74 60L46 90Z" fill="#000" stroke="#000" stroke-width="11" stroke-linejoin="round"/><path d="M46 30L74 60L46 90Z" fill="#5fb7e8" stroke="#5fb7e8" stroke-width="6" stroke-linejoin="round"/></g><g transform="translate(-8.5 0)"><path d="M46 30L74 60L46 90Z" fill="#000" stroke="#000" stroke-width="11" stroke-linejoin="round"/><path d="M46 30L74 60L46 90Z" fill="#f0b44c" stroke="#f0b44c" stroke-width="6" stroke-linejoin="round"/></g><g transform="translate(0.0 0)"><path d="M46 30L74 60L46 90Z" fill="#000" stroke="#000" stroke-width="11" stroke-linejoin="round"/><path d="M46 30L74 60L46 90Z" fill="#9fd35c" stroke="#9fd35c" stroke-width="6" stroke-linejoin="round"/></g><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="p5" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M28 26L72 60L28 94Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g clip-path="url(#cb)"><rect x="80" y="18.0" width="16" height="15.2" fill="#f0b44c"/><rect x="80" y="35.2" width="16" height="15.2" fill="#9fd35c"/><rect x="80" y="52.4" width="16" height="15.2" fill="#5fb7e8"/><rect x="80" y="69.6" width="16" height="15.2" fill="#b79cf2"/><rect x="80" y="86.8" width="16" height="15.2" fill="#f08fb0"/></g></symbol>
+<symbol id="p6" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M28 26L72 60L28 94Z" fill="url(#d-ocean)" stroke="url(#d-ocean)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="p6w" viewBox="0 0 292 120"><rect width="292" height="120" fill="#000"/><g transform="translate(7 34) scale(.44)"><path d="M28 26L72 60L28 94Z" fill="url(#d-moss)" stroke="url(#d-moss)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></g><g transform="translate(63 34) scale(.44)"><path d="M28 26L72 60L28 94Z" fill="url(#d-ocean)" stroke="url(#d-ocean)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></g><g transform="translate(119 34) scale(.44)"><path d="M28 26L72 60L28 94Z" fill="url(#d-canyon)" stroke="url(#d-canyon)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></g><g transform="translate(175 34) scale(.44)"><path d="M28 26L72 60L28 94Z" fill="url(#d-nebula)" stroke="url(#d-nebula)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></g><g transform="translate(231 34) scale(.44)"><path d="M28 26L72 60L28 94Z" fill="url(#d-blossom)" stroke="url(#d-blossom)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></g></symbol>
+</defs>
+</svg>
+<div class="grid">
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#p1"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#p1"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>1. Clean.</b> Design C with the background glow removed: moss gradient triangle, glass bar, plain black.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#p2"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#p2"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>2. Five-scheme fan.</b> The triangle split into five wedges that meet at the tip, one per scheme gradient.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#p3"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#p3"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>3. Five-scheme blend.</b> One triangle that runs smoothly through the five scheme accents, top to bottom.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#p4"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#p4"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>4. Echo.</b> Five triangles stacked behind each other, one per scheme, like a motion trail into the bar.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#p5"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#p5"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>5. Colour bar.</b> The colours move to the bar: a white triangle and a bar in five scheme segments.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 292 120" style="height:auto;width:100%;aspect-ratio:auto"><use href="#p6w"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#p6"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>6. Scheme family.</b> One mark, five colourways. The logo takes the gradient of the scheme the user picked.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

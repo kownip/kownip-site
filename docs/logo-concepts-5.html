@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo concepts, round 5</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+figure{margin:0}
+.tile{border-radius:var(--radius,12px);padding:16px;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.meta{display:flex;gap:10px;align-items:center;margin-top:10px}
+.tile,.ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ico{width:36px;height:36px;border-radius:9px;flex:none}
+.wm{height:20px;aspect-ratio:292/100}
+figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+figcaption b{color:var(--foreground,CanvasText);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- shared wordmark: monoline, round caps -->
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" style="fill:var(--wa,currentColor)"/>
+  <circle cx="224" cy="12" r="6.5" style="fill:var(--wa,currentColor)"/>
+</symbol>
+
+<filter id="b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="b7" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="88" cy="30" r="62"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="aur" gradientUnits="userSpaceOnUse" x1="34" y1="20" x2="88" y2="100"><stop offset="0" stop-color="#d6f58a"/><stop offset=".5" stop-color="#9fd35c"/><stop offset="1" stop-color="#1e9a96"/></linearGradient>
+<linearGradient id="art" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b44c"/><stop offset=".55" stop-color="#c8492c"/><stop offset="1" stop-color="#3a1220"/></linearGradient>
+<radialGradient id="vig"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></radialGradient>
+<linearGradient id="five" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0b44c"/><stop offset=".25" stop-color="#9fd35c"/><stop offset=".5" stop-color="#5fb7e8"/><stop offset=".75" stop-color="#b79cf2"/><stop offset="1" stop-color="#f08fb0"/></linearGradient>
+<linearGradient id="aurw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6f58a"/><stop offset=".5" stop-color="#9fd35c"/><stop offset="1" stop-color="#1e9a96"/></linearGradient>
+<clipPath id="la"><circle cx="40" cy="58" r="15"/></clipPath><clipPath id="lb"><circle cx="80" cy="58" r="15"/></clipPath>
+<clipPath id="cs"><rect x="14" y="32" width="92" height="56" rx="10"/></clipPath>
+<clipPath id="lens"><circle cx="60" cy="60" r="30"/></clipPath>
+<clipPath id="gs"><rect x="18" y="18" width="84" height="84" rx="24"/></clipPath>
+<symbol id="u1" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><ellipse cx="36" cy="36" rx="40" ry="30" fill="rgba(110,170,70,.85)" filter="url(#b14)"/><ellipse cx="90" cy="92" rx="36" ry="28" fill="rgba(30,125,130,.8)" filter="url(#b14)"/><rect width="100%" height="100%" fill="url(#vig)"/><rect x="14" y="32" width="92" height="56" rx="10" fill="rgba(0,0,0,.25)"/><rect x="14" y="32" width="92" height="56" rx="10" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.16)"/><rect x="14" y="32" width="92" height="56" rx="10" fill="none" stroke="url(#edge)" stroke-width="1.5"/><rect x="28" y="44" width="64" height="26" rx="13" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.16)"/><circle cx="41" cy="57" r="9" fill="#fff"/><circle cx="41" cy="57" r="3" fill="#1c2a1c"/><circle cx="79" cy="57" r="9" fill="#fff"/><circle cx="79" cy="57" r="3" fill="#1c2a1c"/><rect x="28" y="77" width="38" height="4" rx="2" fill="#9fd35c"/></symbol>
+<symbol id="u2" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><circle cx="92" cy="36" r="20" fill="rgba(255,255,255,.22)" filter="url(#b14)"/><rect x="14" y="32" width="92" height="56" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-width="2"/><rect x="14" y="32" width="92" height="56" rx="10" fill="none" stroke="url(#spot)" stroke-width="3"/><rect x="28" y="44" width="64" height="26" rx="13" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/><rect x="28" y="44" width="64" height="26" rx="13" fill="none" stroke="url(#spot)" stroke-width="2"/><circle cx="41" cy="57" r="6" fill="#9fd35c"/><circle cx="79" cy="57" r="6" fill="#9fd35c"/><rect x="28" y="77" width="38" height="3" rx="1.5" fill="rgba(255,255,255,.3)"/></symbol>
+<symbol id="u3" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><rect x="14" y="32" width="92" height="56" rx="10" fill="url(#aurw)" filter="url(#b7)" opacity=".7"/><rect x="14" y="32" width="92" height="56" rx="10" fill="url(#aurw)"/><rect x="28" y="44" width="64" height="26" rx="13" fill="#000"/><circle cx="41" cy="57" r="9" fill="url(#aurw)"/><circle cx="41" cy="57" r="3" fill="#000"/><circle cx="79" cy="57" r="9" fill="url(#aurw)"/><circle cx="79" cy="57" r="3" fill="#000"/><rect x="28" y="77" width="38" height="4" rx="2" fill="#000"/></symbol>
+<symbol id="u4" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><rect x="26" y="42" width="68" height="30" rx="15" fill="url(#five)" filter="url(#b14)" opacity=".8"/><rect x="14" y="32" width="92" height="56" rx="10" fill="#161616"/><rect x="14" y="32" width="92" height="56" rx="10" fill="none" stroke="url(#edge)" stroke-width="2"/><rect x="28" y="44" width="64" height="26" rx="13" fill="url(#five)"/><circle cx="41" cy="57" r="9" fill="#111"/><circle cx="41" cy="57" r="3" fill="#fff"/><circle cx="79" cy="57" r="9" fill="#111"/><circle cx="79" cy="57" r="3" fill="#fff"/><rect x="28" y="77" width="38" height="4" rx="2" fill="#fff"/></symbol>
+<symbol id="u5" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><ellipse cx="36" cy="36" rx="40" ry="30" fill="rgba(110,170,70,.85)" filter="url(#b14)"/><ellipse cx="90" cy="92" rx="36" ry="28" fill="rgba(30,125,130,.8)" filter="url(#b14)"/><rect width="100%" height="100%" fill="url(#vig)"/><rect x="14" y="28" width="92" height="64" rx="30" fill="rgba(0,0,0,.25)"/><rect x="14" y="28" width="92" height="64" rx="30" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.16)"/><rect x="14" y="28" width="92" height="64" rx="30" fill="none" stroke="url(#edge)" stroke-width="1.5"/><rect x="28" y="44" width="64" height="26" rx="13" fill="#9fd35c"/><circle cx="41" cy="57" r="9" fill="#10200c"/><circle cx="41" cy="57" r="3" fill="#9fd35c"/><circle cx="79" cy="57" r="9" fill="#10200c"/><circle cx="79" cy="57" r="3" fill="#9fd35c"/><rect x="42" y="77" width="36" height="6" rx="3" fill="rgba(255,255,255,.5)"/></symbol>
+<symbol id="u6" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><rect x="12" y="30" width="96" height="56" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><path d="M6 58H114" stroke="#5fb7e8" stroke-width="7" stroke-linecap="round" filter="url(#b7)" opacity=".7"/><path d="M6 58H114" stroke="#5fb7e8" stroke-width="7" stroke-linecap="round"/><g clip-path="url(#la)"><circle cx="40" cy="58" r="15" fill="#0a1820"/><g transform="translate(40 58) rotate(-28) scale(1.8) translate(-40 -58)"><path d="M6 58H114" stroke="#5fb7e8" stroke-width="7" stroke-linecap="round"/></g></g><circle cx="40" cy="58" r="15" fill="rgba(255,255,255,.08)" stroke="url(#edge)" stroke-width="2"/><g clip-path="url(#lb)"><circle cx="80" cy="58" r="15" fill="#0a1820"/><g transform="translate(80 58) rotate(-28) scale(1.8) translate(-80 -58)"><path d="M6 58H114" stroke="#5fb7e8" stroke-width="7" stroke-linecap="round"/></g></g><circle cx="80" cy="58" r="15" fill="rgba(255,255,255,.08)" stroke="url(#edge)" stroke-width="2"/><rect x="44" y="78" width="32" height="3" rx="1.5" fill="rgba(255,255,255,.35)"/></symbol>
+<symbol id="u7" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><rect x="14" y="32" width="92" height="56" rx="10" fill="#141414"/><g clip-path="url(#cs)" fill="#9fd35c"><path d="M14 32H44C46 39 39 42 32 41C23 40 21 49 14 49Z"/><path d="M106 58C98 57 94 63 96 70C98 76 103 76 106 78Z"/><path d="M72 88C70 82 78 78 86 80C93 82 96 85 95 88Z"/><path d="M14 72C19 72 23 77 22 82C21 86 18 88 14 88Z"/><path d="M66 32C66 37 72 39 78 38C84 37 86 34 86 32Z"/></g><rect x="14" y="32" width="92" height="56" rx="10" fill="none" stroke="url(#edge)" stroke-width="2"/><rect x="28" y="44" width="64" height="26" rx="13" fill="#000" stroke="rgba(255,255,255,.16)"/><circle cx="41" cy="57" r="9" fill="#9fd35c"/><circle cx="41" cy="57" r="3" fill="#000"/><circle cx="79" cy="57" r="9" fill="#9fd35c"/><circle cx="79" cy="57" r="3" fill="#000"/><rect x="28" y="77" width="30" height="4" rx="2" fill="#fff"/></symbol>
+<symbol id="u8" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><ellipse cx="60" cy="66" rx="44" ry="32" fill="rgba(240,143,176,.5)" filter="url(#b14)"/><rect width="100%" height="100%" fill="url(#vig)"/><g fill="none" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"><path d="M36 40C28 35 24 27 26 16M84 40C92 35 96 27 94 16"/><ellipse cx="11" cy="50" rx="8" ry="5.5" transform="rotate(-22 11 50)"/><ellipse cx="109" cy="50" rx="8" ry="5.5" transform="rotate(22 109 50)"/></g><rect x="16" y="40" width="88" height="54" rx="10" fill="rgba(20,20,20,.75)"/><rect x="16" y="40" width="88" height="54" rx="10" fill="rgba(255,255,255,.08)" stroke="url(#edge)" stroke-width="3"/><rect x="30" y="51" width="60" height="24" rx="12" fill="#2a1820" stroke="#f08fb0" stroke-width="3"/><circle cx="43" cy="63" r="4.5" fill="#f08fb0"/><circle cx="77" cy="63" r="4.5" fill="#f08fb0"/><rect x="44" y="83" width="32" height="3" rx="1.5" fill="rgba(255,255,255,.5)"/></symbol>
+<symbol id="u9" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><rect x="14" y="32" width="92" height="56" rx="10" fill="url(#art)" filter="url(#b14)" opacity=".85"/><rect x="14" y="32" width="92" height="56" rx="10" fill="url(#art)"/><g clip-path="url(#cs)"><circle cx="88" cy="42" r="7" fill="#ffe3a3"/><path d="M14 80L30 72H46L54 78H70L82 70H96L106 76V88H14Z" fill="#2a0d18"/></g><rect x="28" y="44" width="64" height="26" rx="13" fill="rgba(20,6,10,.78)" stroke="rgba(255,255,255,.3)"/><circle cx="41" cy="57" r="8" fill="#ffe3a3"/><circle cx="41" cy="57" r="3" fill="#2a0d18"/><circle cx="79" cy="57" r="8" fill="#ffe3a3"/><circle cx="79" cy="57" r="3" fill="#2a0d18"/><rect x="14" y="32" width="92" height="56" rx="10" fill="none" stroke="url(#edge)" stroke-width="2"/></symbol>
+<symbol id="u10" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><ellipse cx="30" cy="30" rx="36" ry="30" fill="rgba(140,110,230,.8)" filter="url(#b14)"/><ellipse cx="96" cy="95" rx="36" ry="28" fill="rgba(200,70,160,.6)" filter="url(#b14)"/><rect width="100%" height="100%" fill="url(#vig)"/><circle cx="60" cy="60" r="42" fill="rgba(0,0,0,.25)"/><circle cx="60" cy="60" r="42" fill="rgba(255,255,255,.1)" stroke="url(#edge)" stroke-width="1.5"/><g transform="translate(30.1 41.8) scale(0.65)"><rect x="0" y="0" width="92" height="56" rx="10" fill="#b79cf2"/><rect x="14" y="12" width="64" height="26" rx="13" fill="#1a1230"/><circle cx="27" cy="25" r="8" fill="#b79cf2"/><circle cx="65" cy="25" r="8" fill="#b79cf2"/><rect x="14" y="45" width="38" height="5" rx="2.5" fill="#1a1230"/></g></symbol>
+<symbol id="u10w" viewBox="0 0 292 120"><rect width="292" height="120" fill="#000"/><ellipse cx="73" cy="30" rx="87.6" ry="30" fill="rgba(140,110,230,.8)" filter="url(#b14)"/><ellipse cx="233.6" cy="95" rx="87.6" ry="28" fill="rgba(200,70,160,.6)" filter="url(#b14)"/><rect width="100%" height="100%" fill="url(#vig)"/><rect x="10" y="30" width="272" height="60" rx="30" fill="rgba(0,0,0,.25)"/><rect x="10" y="30" width="272" height="60" rx="30" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.16)"/><rect x="10" y="30" width="272" height="60" rx="30" fill="none" stroke="url(#edge)" stroke-width="1.5"/><g transform="translate(28 45) scale(0.54)"><rect x="0" y="0" width="92" height="56" rx="10" fill="#b79cf2"/><rect x="14" y="12" width="64" height="26" rx="13" fill="#1a1230"/><circle cx="27" cy="25" r="8" fill="#b79cf2"/><circle cx="65" cy="25" r="8" fill="#b79cf2"/><rect x="14" y="45" width="38" height="5" rx="2.5" fill="#1a1230"/></g><text x="92" y="72" font-family="Inter,system-ui,-apple-system,sans-serif" font-weight="600" font-size="35" letter-spacing="-.5" fill="#fff">kownip</text><rect x="224" y="52" width="40" height="16" rx="8" fill="rgba(255,255,255,.14)"/></symbol>
+</defs>
+</svg>
+<div class="grid">
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u1"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u1"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>41. Glass tape.</b> The cassette as a glass tile over the moss glow: dark reel well, white reels, the label line in the data hue.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u2"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u2"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>42. Sheen tape.</b> A cassette in outline whose edges light up near one corner. The reels are two dots of the data hue.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u3"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u3"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>43. Aurora tape.</b> A solid cassette filled with the moss-to-teal gradient, glowing on black.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u4"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u4"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>44. Five-scheme tape.</b> A dark cassette whose reel window runs through all five scheme colours.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u5"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u5"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>45. Pill tape.</b> Rounded glass body with the reel window as a solid pill in the data hue: a green muzzle.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u6"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u6"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>46. Lens tape.</b> The reels are two glass lenses, each bending the line of tape that runs through them. Ocean scheme.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u7"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u7"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>47. Moss-spot tape.</b> The cassette in cow print, with the spots in the data hue and a lit edge.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u8"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u8"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>48. Lit-edge kow tape.</b> The horned cassette in lit hairlines on glass, with a blossom muzzle.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#u9"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u9"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>49. Poster tape.</b> The cassette shell printed with poster art, glowing behind a bright rim. Canyon scheme.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px"><svg viewBox="0 0 292 120" style="height:auto;width:100%;aspect-ratio:auto"><use href="#u10w"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#u10"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>50. Glass bar tape.</b> The name in Inter in the floating header bar, with a small cassette as its glyph. Nebula scheme.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

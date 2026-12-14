@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo concepts, round 2</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+figure{margin:0}
+.tile{border-radius:var(--radius,12px);padding:16px;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.meta{display:flex;gap:10px;align-items:center;margin-top:10px}
+.ico{width:36px;height:36px;border-radius:9px;flex:none}
+.wm{height:20px;aspect-ratio:292/100}
+figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+figcaption b{color:var(--foreground,CanvasText);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- shared wordmark: monoline, round caps -->
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" style="fill:var(--wa,currentColor)"/>
+  <circle cx="224" cy="12" r="6.5" style="fill:var(--wa,currentColor)"/>
+</symbol>
+
+<!-- 11. ribbon K -->
+<symbol id="n1" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#eef4ff"/>
+  <g transform="translate(-5 0)" fill="none" stroke-width="10" stroke-linejoin="round">
+    <path d="M32 56C46 44 64 18 84 13C90 11.5 94.5 13.25 96.75 16.375" stroke="#1746b0"/>
+    <path d="M96.75 103.625C94.5 106.75 90 108.5 84 107C64 102 46 76 32 64" stroke="#1746b0"/>
+    <path d="M96.75 16.375C99 19.5 99 24 96 28C86 42 62 54 44 60C62 66 86 78 96 92C99 96 99 100.5 96.75 103.625" stroke="#5aa0ff"/>
+    <path d="M32 13V107" stroke="#2f7dff" stroke-width="11"/>
+    <path d="M26 108L32 100L38 108Z" fill="#eef4ff" stroke="none"/>
+  </g>
+</symbol>
+
+<!-- 12. cow nipping a sprig -->
+<symbol id="n2" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#bfe3ff"/>
+  <path d="M44 32C38 28 35 22 36 14M76 32C82 28 85 22 84 14" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="26" cy="46" rx="12" ry="7.5" transform="rotate(-18 26 46)" fill="#1d1a17"/>
+  <ellipse cx="94" cy="46" rx="12" ry="7.5" transform="rotate(18 94 46)" fill="#1d1a17"/>
+  <rect x="32" y="28" width="56" height="66" rx="27" fill="#fff" stroke="#1d1a17" stroke-width="5"/>
+  <path d="M84.5 52C84 40 76 30.5 64 30.5C60 42 66 58 80 60C83 60 84.5 57 84.5 52Z" fill="#1d1a17"/>
+  <path d="M42 53q4.5-6 9 0" fill="none" stroke="#1d1a17" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M69 53q4.5-6 9 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="60" cy="80" rx="24" ry="15" fill="#f5a9a0" stroke="#1d1a17" stroke-width="5"/>
+  <ellipse cx="52" cy="76" rx="2.8" ry="3.6" fill="#1d1a17"/>
+  <ellipse cx="68" cy="76" rx="2.8" ry="3.6" fill="#1d1a17"/>
+  <path d="M62 87L106 99" stroke="#1f7a33" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="86" cy="86" rx="10" ry="5.5" transform="rotate(-38 86 86)" fill="#39b54a"/>
+  <ellipse cx="90" cy="103" rx="10" ry="5.5" transform="rotate(48 90 103)" fill="#39b54a"/>
+  <ellipse cx="107" cy="96" rx="9" ry="5" transform="rotate(-12 107 96)" fill="#6fd65c"/>
+</symbol>
+
+<!-- 13. clapperboard -->
+<symbol id="n3" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#1c1c1e"/>
+  <rect x="22" y="54" width="76" height="44" rx="7" fill="#f5f2e8"/>
+  <g fill="#1c1c1e"><path d="M34 54h10l-6 12h-10zM54 54h10l-6 12h-10zM74 54h10l-6 12h-10z"/></g>
+  <rect x="22" y="66" width="76" height="3" fill="#1c1c1e"/>
+  <g transform="rotate(-16 24 50)">
+    <rect x="22" y="36" width="76" height="13" rx="4" fill="#ffcf33"/>
+    <g fill="#1c1c1e"><path d="M32 36h10l6 13h-10zM52 36h10l6 13h-10zM72 36h10l6 13h-10z"/></g>
+  </g>
+  <rect x="32" y="78" width="30" height="4" rx="2" fill="#1c1c1e"/>
+  <rect x="32" y="86" width="18" height="4" rx="2" fill="#1c1c1e"/>
+</symbol>
+
+<!-- 14. horned TV -->
+<symbol id="n4" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#5b3df5"/>
+  <path d="M52 42C44 36 38 28 40 16M68 42C76 36 82 28 80 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <rect x="20" y="40" width="80" height="58" rx="15" fill="#fff"/>
+  <rect x="29" y="49" width="48" height="40" rx="9" fill="#1a1440"/>
+  <path d="M38 66L50 56" stroke="#5b3df5" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="88" cy="58" r="4" fill="#5b3df5"/>
+  <circle cx="88" cy="71" r="4" fill="#5b3df5"/>
+</symbol>
+
+<!-- 15. ticket -->
+<symbol id="n5" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#fff4e0"/>
+  <g transform="rotate(-12 60 60)">
+    <rect x="16" y="36" width="88" height="48" rx="7" fill="#ff7a1a"/>
+    <circle cx="74" cy="36" r="6.5" fill="#fff4e0"/>
+    <circle cx="74" cy="84" r="6.5" fill="#fff4e0"/>
+    <path d="M74 47V73" stroke="#fff4e0" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <path d="M36 47V73M51 56L38 65L52 73" fill="none" stroke="#fff4e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="89" cy="60" r="6" fill="#fff4e0"/>
+  </g>
+</symbol>
+
+<!-- 16. iris -->
+<symbol id="n6" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#0e1116"/>
+  <circle cx="60" cy="60" r="42" fill="#19c2b0"/>
+  <path d="M76 60L68 46.1L52 46.1L44 60L52 73.9L68 73.9Z" fill="#0e1116"/>
+  <g stroke="#0e1116" stroke-width="3.5" stroke-linecap="round">
+    <path d="M76 60L91.8 87.3"/>
+    <path d="M76 60L91.8 87.3" transform="rotate(60 60 60)"/>
+    <path d="M76 60L91.8 87.3" transform="rotate(120 60 60)"/>
+    <path d="M76 60L91.8 87.3" transform="rotate(180 60 60)"/>
+    <path d="M76 60L91.8 87.3" transform="rotate(240 60 60)"/>
+    <path d="M76 60L91.8 87.3" transform="rotate(300 60 60)"/>
+  </g>
+</symbol>
+
+<!-- 17. popcorn -->
+<symbol id="n7" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#0f6e6a"/>
+  <g fill="#ffe27a"><circle cx="41" cy="48" r="10"/><circle cx="55" cy="38" r="12"/><circle cx="72" cy="40" r="11"/><circle cx="82" cy="50" r="9"/><circle cx="62" cy="52" r="11"/></g>
+  <clipPath id="pc"><path d="M32 54H88L81 102H39Z"/></clipPath>
+  <g clip-path="url(#pc)"><rect x="30" y="52" width="60" height="52" fill="#fff"/><path d="M32 54l7 50h9l-5-50zM54.5 54l2 50h7l2-50zM77 54l-5 50h9l7-50z" fill="#e5412f"/></g>
+</symbol>
+
+<!-- 18. bauhaus k -->
+<symbol id="n8" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#f2efe6"/>
+  <rect x="22" y="20" width="24" height="80" fill="#1a1a1a"/>
+  <path d="M50 20H92L50 58Z" fill="#e5412f"/>
+  <path d="M50 100H92L50 62Z" fill="#2456d6"/>
+  <circle cx="88" cy="60" r="11" fill="#f5b400"/>
+</symbol>
+
+<!-- 19. projector beam -->
+<symbol id="n9" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#0b1026"/>
+  <linearGradient id="bm" x1="0" y1="1" x2="1" y2="0.3"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffd84a" stop-opacity=".18"/></linearGradient>
+  <path d="M28 86L96 20V92Z" fill="url(#bm)"/>
+  <rect x="96" y="14" width="7" height="84" rx="3.5" fill="#fff"/>
+  <circle cx="27" cy="87" r="10" fill="#fff"/>
+</symbol>
+
+<!-- 20. tape -->
+<symbol id="n10" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#f0e7ff"/>
+  <rect x="14" y="32" width="92" height="56" rx="9" fill="#20182e"/>
+  <rect x="28" y="44" width="64" height="26" rx="13" fill="#f0e7ff"/>
+  <circle cx="41" cy="57" r="9" fill="#20182e"/><circle cx="41" cy="57" r="3" fill="#f0e7ff"/>
+  <circle cx="79" cy="57" r="9" fill="#20182e"/><circle cx="79" cy="57" r="3" fill="#f0e7ff"/>
+  <rect x="28" y="77" width="38" height="4" rx="2" fill="#ff5c9a"/>
+</symbol>
+</defs>
+</svg>
+<div class="grid">
+  <figure>
+    <div class="tile" style="background:#eef4ff"><svg viewBox="0 0 120 120"><use href="#n1"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n1"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>11. Ribbon K.</b> One blue ribbon: a straight stem with a notched tail, then two loops that form the arm and the leg.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#bfe3ff"><svg viewBox="0 0 120 120"><use href="#n2"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n2"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>12. Kow nip.</b> The name as a picture: a happy cow nipping a sprig of leaves.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#1c1c1e"><svg viewBox="0 0 120 120"><use href="#n3"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n3"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>13. Clapper.</b> A clapperboard about to snap. The film cue everyone knows.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#5b3df5"><svg viewBox="0 0 120 120"><use href="#n4"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n4"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>14. Horned TV.</b> A retro TV set whose antennae are cow horns.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#fff4e0"><svg viewBox="0 0 120 120"><use href="#n5"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n5"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>15. Ticket.</b> An admission ticket with a small k on it and a tear-off stub.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#0e1116"><svg viewBox="0 0 120 120"><use href="#n6"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n6"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>16. Iris.</b> A six-blade camera iris. Technical and neutral, no cow and no letter.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#0f6e6a"><svg viewBox="0 0 120 120"><use href="#n7"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n7"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>17. Popcorn.</b> A striped popcorn tub. Movie night in one shape.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#f2efe6"><svg viewBox="0 0 120 120"><use href="#n8"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n8"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>18. Block k.</b> A K built from flat blocks in primary colours: bar, two triangles and a dot.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#0b1026"><svg viewBox="0 0 120 120"><use href="#n9"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n9"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>19. Beam.</b> A projector lens throwing a cone of light onto a screen.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#f0e7ff"><svg viewBox="0 0 120 120"><use href="#n10"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#n10"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>20. Tape.</b> A video cassette. Nostalgia for the home library.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

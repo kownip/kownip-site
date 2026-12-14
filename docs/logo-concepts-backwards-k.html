@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo concepts, backwards k</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+figure{margin:0}
+.tile{border-radius:var(--radius,12px);padding:16px;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.meta{display:flex;gap:10px;align-items:center;margin-top:10px}
+.tile,.ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ico{width:36px;height:36px;border-radius:9px;flex:none}
+.wm{height:20px;aspect-ratio:292/100}
+figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+figcaption b{color:var(--foreground,CanvasText);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- shared wordmark: monoline, round caps -->
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" style="fill:var(--wa,currentColor)"/>
+  <circle cx="224" cy="12" r="6.5" style="fill:var(--wa,currentColor)"/>
+</symbol>
+
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="aur" gradientUnits="userSpaceOnUse" x1="24" y1="20" x2="84" y2="100"><stop offset="0" stop-color="#d6f58a"/><stop offset=".5" stop-color="#9fd35c"/><stop offset="1" stop-color="#1e9a96"/></linearGradient>
+<symbol id="b1" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M30 26L69 60L30 94" fill="none" stroke="url(#aur)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="b2" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M34 23A37 37 0 0 1 34 97Z" fill="url(#aur)" stroke="url(#aur)" stroke-width="6" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="b3" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M37 35L63 60L37 85Z" fill="url(#aur)" stroke="url(#aur)" stroke-width="27" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="b4" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M30 26L65 50" fill="none" stroke="url(#aur)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 94L65 70" fill="none" stroke="url(#aur)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="b5" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M26 26L73 60L26 94L42 60Z" fill="url(#aur)" stroke="url(#aur)" stroke-width="6" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="b6" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M24 22H45L78 60H57Z" fill="#cdf07f"/><path d="M57 60H78L45 98H24Z" fill="#3aa884"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="b7" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M28 24Q62 33 71 60Q62 87 28 96" fill="none" stroke="url(#aur)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="b8" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><rect x="16" y="16" width="88" height="88" rx="22" fill="url(#aur)"/><path d="M36 38L62 60L36 82Z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/><rect x="72" y="35" width="11" height="50" rx="5.5" fill="#000"/></symbol>
+<symbol id="b9" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><rect x="30" y="20" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="30" y="30" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="30" y="40" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="30" y="50" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="30" y="60" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="30" y="70" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="30" y="80" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="30" y="90" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="40" y="30" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="40" y="40" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="40" y="50" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="40" y="60" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="40" y="70" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="40" y="80" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="50" y="40" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="50" y="50" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="50" y="60" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="50" y="70" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="60" y="50" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="60" y="60" width="9" height="9" rx="1.5" fill="url(#aur)"/><rect x="78" y="20" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="78" y="30" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="78" y="40" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="78" y="50" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="78" y="60" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="78" y="70" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="78" y="80" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/><rect x="78" y="90" width="9" height="9" rx="1.5" fill="rgba(255,255,255,.26)"/></symbol>
+<symbol id="b10" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M28 25L72 56.5H28Z" fill="url(#aur)" stroke="url(#aur)" stroke-width="5" stroke-linejoin="round"/><path d="M28 95L72 63.5H28Z" fill="url(#aur)" stroke="url(#aur)" stroke-width="5" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+</defs>
+</svg>
+<div class="grid">
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b1"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b1"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>1. Chevron.</b> The arms as one thick chevron, open at the back. Closest to a real K, and it also reads as “forward”.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b2"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b2"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>2. Half disc.</b> The play shape as a half circle pressed against the bar.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b3"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b3"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>3. Soft play.</b> A triangle rounded until it is almost a pebble. Friendly, still clearly play.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b4"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b4"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>4. Two pills.</b> The arms as two separate pills that lean in toward the bar, like kow’s pill controls.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b5"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b5"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>5. Dart.</b> An arrowhead with a notch at the back, like a paper plane flying into the bar.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b6"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b6"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>6. Fold.</b> The arms as one folded band in two flat shades, light above and dark below.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b7"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b7"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>7. Bow.</b> The arms as one curved stroke, bowed in toward the bar.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b8"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b8"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>8. App tile.</b> Reversed out: a gradient tile with the play and the bar cut through it.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b9"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b9"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>9. Pixels.</b> The same mark stepped on a pixel grid.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#b10"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#b10"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>10. Split play.</b> The play triangle cut in two along the middle, so each half is one arm of the K.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

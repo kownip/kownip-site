@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kownip: the original cut, at home</title>
+<meta name="description" content="kownip is a self-hosted media server. Every film plays from the file you own, with nothing re-encoded.">
+<link rel="preload" href="../shared/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/kow-tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --m: 24px; }
+  .frame { padding-inline: var(--m); }
+
+  /* one compact line of navigation */
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 20px; }
+  .word { font-weight: 800; font-size: 22px; letter-spacing: -0.05em; text-decoration: none; }
+  .top nav { display: flex; gap: 32px; font-size: 16px; }
+  .top nav a { text-decoration: none; color: var(--muted); }
+  .top nav a:hover { color: var(--text); }
+  .top .btn { justify-self: end; min-height: 44px; }
+
+  /* hero: the shouted title with the poster rising out from under it */
+  .hero { position: relative; height: calc(100svh - 84px); min-height: 640px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .hero h1 { position: relative; z-index: 2; text-align: center; text-transform: uppercase; font-weight: 900; font-size: clamp(64px, 11.4vw, 176px); line-height: 0.86; letter-spacing: -0.045em; padding-top: 6svh; }
+  .hero .poster { position: relative; z-index: 1; width: 27vw; min-width: 260px; margin: -1.2vw auto 0; aspect-ratio: 3 / 4; }
+  .hero .poster img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .hero .say, .hero .fact { position: absolute; bottom: 32px; z-index: 2; font-size: 18px; max-width: 300px; }
+  .hero .say { left: var(--m); }
+  .hero .fact { right: var(--m); text-align: right; }
+  .hero .fact b { display: block; font-size: 17px; }
+
+  /* the collection: four films from the sample library, large */
+  .collection { padding-block: clamp(120px, 12vw, 200px) 0; }
+  .collection h2, .specs h2, .panels h2 { font-size: clamp(36px, 4vw, 60px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.95; }
+  .collection .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+  .collection figure { margin: 0; }
+  .collection img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .collection figcaption { margin-top: 12px; font-size: 17px; }
+  .collection figcaption span { display: block; color: var(--muted); }
+
+  /* the specs: blunt facts beside one still */
+  .specs { padding-block: clamp(120px, 12vw, 200px); display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+  .specs figure { margin: 0; }
+  .specs figure img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; filter: grayscale(1); }
+  .specs figcaption { margin-top: 12px; font-size: 16px; color: var(--muted); }
+  .specs dl { margin: 40px 0 0; display: grid; gap: 28px; }
+  .specs dt { font-size: 17px; color: var(--muted); }
+  .specs dd { margin: 4px 0 0; font-size: clamp(24px, 2vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+
+  /* the app, panel by panel: a snap row, only the centred panel lit */
+  .panels { background: #0a0a0a; padding-block: clamp(96px, 10vw, 160px); overflow: hidden; }
+  .panels .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .panels .ctl { display: flex; gap: 8px; }
+  .panels .ctl button { width: 48px; height: 48px; border-radius: 999px; border: 0; background: var(--raised); color: var(--text); font-size: 20px; cursor: pointer; touch-action: manipulation; }
+  .panels .ctl button:hover { background: #3a3a3a; }
+  .track { display: flex; gap: 6vw; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 56px calc(50vw - 220px); scrollbar-width: none; touch-action: manipulation; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 440px; scroll-snap-align: center; display: grid; grid-template-columns: 440px; transition: opacity 400ms var(--ease-out); }
+  .slide:not(.on) { opacity: 0.35; }
+  .slide:not(.on) .cap { visibility: hidden; }
+  .slide .cap { margin-top: 24px; }
+  .slide .cap h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .slide .cap p { margin-top: 6px; color: var(--muted); max-width: 40ch; }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+
+  /* interface fragments in kow's own material */
+  [data-ui] { font-size: 14.5px; line-height: 1.4; }
+  .ui { position: relative; border-radius: var(--radius-panel); background: linear-gradient(var(--material-base), var(--material-base)), var(--surface-fill); box-shadow: inset 0 0 0 1px var(--surface-line); padding: 18px; display: grid; gap: 12px; }
+  .ui::before { content: ""; position: absolute; left: 1px; right: 1px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--surface-edge) 14%, var(--surface-edge) 86%, transparent); }
+  .ui img { border-radius: 10px; object-fit: cover; }
+  .ui .muted { color: var(--muted); font-size: 13px; }
+  .ui .pill { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); font-weight: 600; }
+  .ui .pill.w { background: #fff; color: #000; border-color: #fff; }
+  .ui .bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); }
+  .ui .bar b { display: block; height: 100%; background: var(--accent); }
+  .ui .well { background: var(--well); border-radius: var(--radius-nested); padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px; }
+  .ui .row { display: flex; gap: 8px; align-items: center; }
+  .ui .ok { color: var(--accent); font-weight: 600; }
+  .ui .menu { background: var(--glass-heavy); border-radius: var(--radius-panel); box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow-float); padding: 6px; display: grid; }
+  .ui .menu span { padding: 8px 10px; border-radius: var(--radius-item); display: flex; justify-content: space-between; }
+  .ui .menu span.sel { background: var(--glass-select); }
+
+  /* one word is the button */
+  .go { display: block; position: relative; background: var(--accent); color: #000; text-decoration: none; min-height: 60svh; overflow: hidden; border-radius: 28px 28px 0 0; margin-top: clamp(96px, 10vw, 160px); }
+  .go p { position: absolute; left: var(--m); right: 96px; top: 28px; font-size: 20px; max-width: 30ch; font-weight: 500; }
+  .go svg { position: absolute; right: var(--m); top: 24px; }
+  .go strong { position: absolute; left: var(--m); right: var(--m); bottom: 24px; font-size: clamp(88px, 21vw, 340px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.8; text-transform: uppercase; white-space: nowrap; }
+  .go:hover, .go:focus-visible { background: #000; color: var(--accent); outline: none; box-shadow: inset 0 0 0 4px var(--accent); }
+
+  /* the close: an invitation over the cropped name */
+  footer { position: relative; background: var(--text); color: #000; min-height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+  footer .inv { display: grid; grid-template-columns: 7fr 2fr 3fr; padding-top: 72px; }
+  footer h2 { font-size: clamp(44px, 5vw, 80px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.92; }
+  footer .btn { margin-top: 32px; background: #000; color: #fff; }
+  footer .btn:hover { background: #222; }
+  footer ul { grid-column: 3; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; font-size: 17px; }
+  footer ul a { text-decoration-color: rgba(0,0,0,.3); text-underline-offset: 4px; }
+  footer .legal { display: flex; justify-content: space-between; gap: 24px; font-size: 16px; padding-bottom: 12px; align-self: end; }
+  footer .legal p { max-width: 70ch; }
+  footer .name { font-size: 30vw; font-weight: 900; letter-spacing: -0.07em; line-height: 0.8; white-space: nowrap; transform: translateY(18%); margin-left: -0.03em; }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr auto; }
+    .top nav { display: none; }
+    .hero { height: auto; min-height: 0; }
+    .hero h1 { font-size: 11.5vw; padding-top: 4svh; }
+    .hero .poster { width: 64vw; }
+    .hero .say, .hero .fact { position: static; max-width: none; text-align: left; padding: 24px var(--m) 0; }
+    .hero .fact { padding-bottom: 24px; }
+    .collection .row { grid-template-columns: 1fr 1fr; }
+    .specs { grid-template-columns: 1fr; }
+    .specs figure { order: 2; }
+    .track { padding-inline: 7vw; gap: 4vw; }
+    .slide { flex-basis: 86vw; grid-template-columns: 86vw; }
+    .go { min-height: 46svh; }
+    .go strong { font-size: 24vw; }
+    footer .inv { grid-template-columns: 1fr; gap: 32px; }
+    footer ul { grid-column: 1; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    footer .legal { flex-direction: column; }
+    footer .name { font-size: 34vw; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rise { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+    .js .rise.in { opacity: 1; transform: none; }
+    .hero h1 .ln { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+    .hero h1 .ln > span { display: block; animation: up 900ms var(--ease-out) both; }
+    .hero h1 .ln:nth-child(2) > span { animation-delay: 110ms; }
+    .hero .poster img { animation: lift 1400ms var(--ease-out) 200ms both; }
+    @keyframes up { from { transform: translateY(100%); } }
+    @keyframes lift { from { transform: translateY(18%); } }
+  }
+</style>
+</head>
+<body>
+<header class="frame top">
+  <a class="word" href="#">kownip</a>
+  <nav aria-label="Main"><a href="/docs/">User guide</a><a href="/docs/dev/">Developers</a><a href="https://github.com/kownip">GitHub</a></nav>
+  <a class="btn" href="/docs/getting-started/install/">Install</a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1"><span class="ln"><span>The original</span></span><span class="ln"><span>cut</span></span></h1>
+    <div class="poster"><img src="../assets/metropolis-poster.jpg" width="1008" height="1328" alt="Boris Bilinski's 1927 poster for Metropolis: a city of towers" fetchpriority="high"></div>
+    <p class="say">kownip is a self-hosted media server. Every film plays from the file you own, with nothing re-encoded.</p>
+    <p class="fact"><b>Runs on your own machine.</b>Web today. iPhone and iPad in progress.</p>
+  </section>
+
+  <section class="frame collection" aria-labelledby="col-h">
+    <h2 id="col-h" class="rise">The sample collection</h2>
+    <div class="row">
+      <figure class="rise" style="--i:1"><img src="../assets/metropolis-poster.jpg" width="1008" height="1328" alt="Metropolis poster" loading="lazy"><figcaption>Metropolis<span>1927 · H.264 1080p · FLAC</span></figcaption></figure>
+      <figure class="rise" style="--i:2"><img src="../assets/notld-poster.jpg" width="917" height="1319" alt="Night of the Living Dead poster" loading="lazy"><figcaption>Night of the Living Dead<span>1968 · HEVC 2160p · DTS-HD MA</span></figcaption></figure>
+      <figure class="rise" style="--i:3"><img src="../assets/caligari-poster.jpg" width="1920" height="1428" alt="The Cabinet of Dr. Caligari poster" loading="lazy"><figcaption>The Cabinet of Dr. Caligari<span>1920 · H.264 1080p · AC3</span></figcaption></figure>
+      <figure class="rise" style="--i:4"><img src="../assets/trip-moon.jpg" width="1181" height="914" alt="The rocket in the moon's eye" loading="lazy"><figcaption>A Trip to the Moon<span>1902 · AV1 1080p · Opus</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="frame specs" aria-labelledby="spec-h">
+    <figure class="rise"><img src="../assets/general-enlist.jpg" width="1772" height="1412" alt="Buster Keaton at a recruiting office in The General" loading="lazy"><figcaption>The General, 1926. As ripped, as watched.</figcaption></figure>
+    <div>
+      <h2 id="spec-h" class="rise">Specifications</h2>
+      <dl>
+        <div class="rise" style="--i:1"><dt>Picture</dt><dd>The file's own stream, up to 2160p HDR</dd></div>
+        <div class="rise" style="--i:2"><dt>Sound</dt><dd>Every audio track, every language</dd></div>
+        <div class="rise" style="--i:3"><dt>Subtitles</dt><dd>Text and image subtitles, kept</dd></div>
+        <div class="rise" style="--i:4"><dt>Formats</dt><dd>MKV, MP4, WebM in. HLS or DASH out</dd></div>
+        <div class="rise" style="--i:5"><dt>Re-encoding</dt><dd>None, unless you turn it on</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panels" aria-labelledby="pan-h">
+    <div class="frame head">
+      <h2 id="pan-h" class="rise">Inside the app</h2>
+      <div class="ctl"><button type="button" data-d="-1" aria-label="Previous panel">←</button><button type="button" data-d="1" aria-label="Next panel">→</button></div>
+    </div>
+    <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="kownip app panels">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <div class="ui" data-ui>
+          <img src="../assets/general-enlist.jpg" width="1772" height="1412" alt="" style="aspect-ratio:16/9">
+          <span class="muted">Continue watching</span>
+          <strong style="font-size:22px">The General</strong>
+          <div class="bar"><b style="width:64%"></b></div>
+          <div class="row"><span class="pill w">Resume</span><span class="pill">Details</span><span class="muted" style="margin-left:auto">28 min left</span></div>
+        </div>
+        <div class="cap"><h3>Home</h3><p>Picks up where you stopped, on whichever screen you open next.</p></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+        <div class="ui" data-ui>
+          <div class="row"><img src="../assets/notld-poster.jpg" width="917" height="1319" alt="" style="width:56px;aspect-ratio:2/3"><div><strong>Night of the Living Dead</strong><div class="muted">1968 · Horror · 1 h 36 min</div></div></div>
+          <div class="well"><span class="muted">Video</span><span>HEVC 2160p</span></div>
+          <div class="well"><span class="muted">Audio</span><span>DTS-HD MA 2.0 · AC3 2.0</span></div>
+          <div class="well"><span class="muted">Subtitles</span><span>English (image), Spanish</span></div>
+          <div class="well"><span class="muted">Playback</span><span class="ok">Plays as it is</span></div>
+        </div>
+        <div class="cap"><h3>Details</h3><p>The file's own tracks, and whether this screen plays them untouched.</p></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+        <div class="ui" data-ui>
+          <img src="../assets/trip-moon.jpg" width="1181" height="914" alt="" style="aspect-ratio:16/9">
+          <div class="menu">
+            <span class="muted" style="font-size:13px">Audio</span>
+            <span class="sel">Opus 2.0 · score</span>
+            <span>Opus 2.0 · narration, French</span>
+            <span class="muted" style="font-size:13px">Subtitles</span>
+            <span class="sel">English</span>
+            <span>Off</span>
+          </div>
+        </div>
+        <div class="cap"><h3>Player</h3><p>Switch audio and subtitles mid-film. Every track from the file is there.</p></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+        <div class="ui" data-ui>
+          <strong>Libraries</strong>
+          <div class="well"><span>Films <span class="muted">· attic</span></span><span class="ok">Scanned</span></div>
+          <div class="well"><span>Shows <span class="muted">· attic</span></span><span>Scanning 212 of 480</span></div>
+          <div class="bar"><b style="width:44%"></b></div>
+          <div class="well"><span>Silent era <span class="muted">· basement</span></span><span class="ok">Scanned</span></div>
+          <span class="muted">Posters and cast arrive as each file is matched.</span>
+        </div>
+        <div class="cap"><h3>Libraries</h3><p>Point at a folder; kownip scans it and fills it in from TMDB and TVDB.</p></div>
+      </div>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" id="pan-status"></p>
+  </section>
+
+  <a class="go" href="/docs/getting-started/install/" aria-label="Install: open the install guide">
+    <p>Open the install guide. It takes one evening, on the machine that holds your films.</p>
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M12 36 36 12M16 12h20v20"/></svg>
+    <strong aria-hidden="true">Install</strong>
+  </a>
+</main>
+
+<footer aria-labelledby="foot-h">
+  <div class="frame inv">
+    <div><h2 id="foot-h">Your films.<br>Your machine.</h2><a class="btn" href="/docs/">Read the docs</a></div>
+    <ul><li><a href="https://github.com/kownip">GitHub</a></li><li><a href="/docs/dev/">Developer docs</a></li><li><a href="/docs/dev/api/">API</a></li><li><a href="mailto:hello@kownip.com">hello@kownip.com</a></li></ul>
+  </div>
+  <div></div>
+  <div>
+    <div class="frame legal"><p>kownip is pre-alpha. Sample collection: public-domain films. Pictures from Wikimedia Commons, all public domain: Metropolis poster by Boris Bilinski, Night of the Living Dead poster, Caligari poster by Stahl and Arpke, A Trip to the Moon frame, The General still.</p><a href="#h1">Back to top</a></div>
+    <p class="name" aria-hidden="true">kownip</p>
+  </div>
+</footer>
+
+<script type="module">
+  document.documentElement.classList.add('js')
+  const track = document.querySelector('.track'), slides = [...track.children], status = document.getElementById('pan-status')
+  let cur = 0, user = false
+  const light = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2
+    let best = 0, d = Infinity
+    slides.forEach((s, i) => { const c = s.offsetLeft + s.offsetWidth / 2, x = Math.abs(c - mid); if (x < d) { d = x; best = i } })
+    cur = best; slides.forEach((s, i) => s.classList.toggle('on', i === best))
+    if (user) status.textContent = slides[best].querySelector('h3').textContent + ', ' + slides[best].getAttribute('aria-label')
+  }
+  const settle = 'onscrollend' in window ? (track.addEventListener('scrollend', light), null) : (() => { let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(light, 120) }) })()
+  track.addEventListener('pointerdown', () => user = true, { passive: true })
+  document.querySelectorAll('.ctl button').forEach(b => b.addEventListener('click', () => {
+    user = true; const n = (cur + +b.dataset.d + slides.length) % slides.length
+    track.scrollTo({ left: slides[n].offsetLeft + slides[n].offsetWidth / 2 - track.clientWidth / 2 })
+  }))
+  light()
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -10% 0px' })
+  document.querySelectorAll('.rise').forEach(el => io.observe(el))
+</script>
+</body>
+</html>

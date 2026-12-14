@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo concepts, round 3</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+figure{margin:0}
+.tile{border-radius:var(--radius,12px);padding:16px;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.meta{display:flex;gap:10px;align-items:center;margin-top:10px}
+.ico{width:36px;height:36px;border-radius:9px;flex:none}
+.wm{height:20px;aspect-ratio:292/100}
+figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+figcaption b{color:var(--foreground,CanvasText);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- shared wordmark: monoline, round caps -->
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" style="fill:var(--wa,currentColor)"/>
+  <circle cx="224" cy="12" r="6.5" style="fill:var(--wa,currentColor)"/>
+</symbol>
+
+<symbol id="r1" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#fff1ea"/>
+<rect x="14" y="28" width="92" height="64" rx="30" fill="#f58c98"/>
+<rect x="28" y="42" width="64" height="26" rx="13" fill="#ffd3d3"/>
+<circle cx="42" cy="55" r="9" fill="#3a1a22"/><circle cx="42" cy="55" r="3" fill="#ffd3d3"/><circle cx="78" cy="55" r="9" fill="#3a1a22"/><circle cx="78" cy="55" r="3" fill="#ffd3d3"/>
+<path d="M42 77Q60 87 78 77" fill="none" stroke="#3a1a22" stroke-width="4.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="r2" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#dff3e4"/>
+<path d="M42 20C36 17 33 11 34 5M78 20C84 17 87 11 86 5" fill="none" stroke="#1d1a17" stroke-width="5.5" stroke-linecap="round"/>
+<ellipse cx="22" cy="34" rx="11" ry="7" transform="rotate(-18 22 34)" fill="#1d1a17"/><ellipse cx="98" cy="34" rx="11" ry="7" transform="rotate(18 98 34)" fill="#1d1a17"/>
+<rect x="30" y="16" width="60" height="62" rx="24" fill="#fff" stroke="#1d1a17" stroke-width="5"/>
+<path d="M32.5 38C33 27 40 19 52 18.5C55 28 50 42 38 44C34 44 32.5 42 32.5 38Z" fill="#1d1a17"/>
+<circle cx="45" cy="38" r="3.5" fill="#fff"/><circle cx="75" cy="38" r="3.5" fill="#1d1a17"/>
+<rect x="18" y="52" width="84" height="52" rx="10" fill="#20182e"/>
+<rect x="30" y="62" width="60" height="22" rx="11" fill="#f7a8b0"/>
+<circle cx="43" cy="73" r="7.5" fill="#20182e"/><circle cx="43" cy="73" r="2.5" fill="#f7a8b0"/><circle cx="77" cy="73" r="7.5" fill="#20182e"/><circle cx="77" cy="73" r="2.5" fill="#f7a8b0"/>
+<rect x="44" y="92" width="32" height="4" rx="2" fill="#f7a8b0"/>
+</symbol>
+<symbol id="r3" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#ff6b4a"/>
+<clipPath id="hc"><rect x="14" y="32" width="92" height="56" rx="9"/></clipPath>
+<rect x="14" y="32" width="92" height="56" rx="9" fill="#fff"/>
+<g clip-path="url(#hc)" fill="#17151a"><path d="M14 32H46C48 40 40 43 32 42C22 41 21 50 14 50Z"/><path d="M106 56C97 55 93 62 96 70C99 77 104 76 106 78Z"/><path d="M74 88C72 81 80 77 88 79C95 81 98 85 97 88Z"/><path d="M14 70C20 70 24 76 22 82C21 86 18 88 14 88Z"/></g>
+<rect x="28" y="45" width="64" height="24" rx="12" fill="#f7a8b0"/>
+<circle cx="41" cy="57" r="8" fill="#17151a"/><circle cx="41" cy="57" r="2.5" fill="#f7a8b0"/><circle cx="79" cy="57" r="8" fill="#17151a"/><circle cx="79" cy="57" r="2.5" fill="#f7a8b0"/>
+<rect x="42" y="77" width="26" height="4" rx="2" fill="#17151a"/>
+</symbol>
+<symbol id="r4" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#17151a"/><g shape-rendering="crispEdges"><rect x="24" y="32" width="72" height="56" fill="#f4ecdc"/><rect x="16" y="40" width="88" height="40" fill="#f4ecdc"/><rect x="32" y="40" width="56" height="24" fill="#f58c98"/><rect x="40" y="48" width="8" height="8" fill="#17151a"/><rect x="72" y="48" width="8" height="8" fill="#17151a"/><rect x="48" y="72" width="24" height="8" fill="#17151a"/></g>
+</symbol>
+<symbol id="r5" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#ffd23f"/>
+<path d="M36 42C28 37 24 29 26 18M84 42C92 37 96 29 94 18" fill="none" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="13" cy="50" rx="9" ry="6" transform="rotate(-22 13 50)" fill="#1b1b1b"/><ellipse cx="107" cy="50" rx="9" ry="6" transform="rotate(22 107 50)" fill="#1b1b1b"/>
+<rect x="16" y="40" width="88" height="54" rx="9" fill="#1b1b1b"/>
+<rect x="30" y="51" width="60" height="24" rx="12" fill="#ffd23f"/>
+<circle cx="42" cy="63" r="8" fill="#1b1b1b"/><circle cx="42" cy="63" r="2.5" fill="#ffd23f"/><circle cx="78" cy="63" r="8" fill="#1b1b1b"/><circle cx="78" cy="63" r="2.5" fill="#ffd23f"/>
+<rect x="30" y="82" width="36" height="4" rx="2" fill="#ffd23f"/>
+</symbol>
+<symbol id="r6" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#1f2a44"/>
+<rect x="10" y="32" width="100" height="58" rx="7" fill="#e9e4d8"/>
+<circle cx="38" cy="57" r="15" fill="#1f2a44"/><circle cx="82" cy="57" r="15" fill="#1f2a44"/>
+<circle cx="38" cy="57" r="5" fill="#e9e4d8"/><circle cx="82" cy="57" r="5" fill="#e9e4d8"/>
+<rect x="56" y="46" width="8" height="22" rx="2" fill="#1f2a44"/>
+<path d="M40 90L46 80H74L80 90Z" fill="#1f2a44"/>
+</symbol>
+<symbol id="r7" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#fbe7d3"/>
+<g fill="none" stroke="#3a1c4d" stroke-width="5"><rect x="16" y="26" width="88" height="56" rx="11"/><rect x="30" y="38" width="60" height="24" rx="12"/></g>
+<circle cx="43" cy="50" r="4.5" fill="#3a1c4d"/><circle cx="77" cy="50" r="4.5" fill="#3a1c4d"/>
+<path d="M51 67A12.5 12.5 0 1 0 69 67" fill="none" stroke="#fbe7d3" stroke-width="11" stroke-linecap="round"/>
+<path d="M51 67A12.5 12.5 0 1 0 69 67" fill="none" stroke="#e2a100" stroke-width="5.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="r8" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#f0e7ff"/>
+<rect x="18" y="18" width="84" height="84" rx="24" fill="#f58c98"/>
+<circle cx="42" cy="56" r="14" fill="#20182e"/><circle cx="78" cy="56" r="14" fill="#20182e"/><path d="M42 56v-9" transform="rotate(0 42 56)" stroke="#f58c98" stroke-width="3" stroke-linecap="round"/><path d="M42 56v-9" transform="rotate(120 42 56)" stroke="#f58c98" stroke-width="3" stroke-linecap="round"/><path d="M42 56v-9" transform="rotate(240 42 56)" stroke="#f58c98" stroke-width="3" stroke-linecap="round"/><path d="M78 56v-9" transform="rotate(0 78 56)" stroke="#f58c98" stroke-width="3" stroke-linecap="round"/><path d="M78 56v-9" transform="rotate(120 78 56)" stroke="#f58c98" stroke-width="3" stroke-linecap="round"/><path d="M78 56v-9" transform="rotate(240 78 56)" stroke="#f58c98" stroke-width="3" stroke-linecap="round"/>
+<circle cx="42" cy="56" r="3.5" fill="#f58c98"/><circle cx="78" cy="56" r="3.5" fill="#f58c98"/>
+<rect x="44" y="82" width="32" height="5" rx="2.5" fill="#20182e"/>
+</symbol>
+<symbol id="r9" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#ffe9a8"/>
+<path d="M49 70V94a11 11 0 0 0 22 0V70Z" fill="#ff5c9a"/><path d="M60 80V95" stroke="#d93a7c" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="14" y="24" width="92" height="54" rx="9" fill="#20182e"/>
+<rect x="28" y="35" width="64" height="26" rx="13" fill="#ffe9a8"/>
+<circle cx="41" cy="48" r="9" fill="#20182e"/><circle cx="41" cy="48" r="3" fill="#ffe9a8"/><circle cx="79" cy="48" r="9" fill="#20182e"/><circle cx="79" cy="48" r="3" fill="#ffe9a8"/>
+<rect x="44" y="68" width="32" height="4" rx="2" fill="#ffe9a8"/>
+</symbol>
+<symbol id="r10" viewBox="0 0 120 120">
+<rect width="120" height="120" fill="#bfe3ff"/>
+<rect x="14" y="30" width="86" height="54" rx="11" fill="#fff" stroke="#1d1a17" stroke-width="5"/>
+<rect x="27" y="41" width="60" height="22" rx="11" fill="#f5a9a0" stroke="#1d1a17" stroke-width="4"/>
+<circle cx="41" cy="52" r="4.5" fill="#1d1a17"/><circle cx="73" cy="52" r="4.5" fill="#1d1a17"/>
+<path d="M40 74H66" stroke="#1d1a17" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M62 74L106 92" stroke="#1f7a33" stroke-width="4.5" stroke-linecap="round"/>
+<ellipse cx="90" cy="77" rx="10" ry="5.5" transform="rotate(-30 90 77)" fill="#39b54a"/><ellipse cx="88" cy="95" rx="10" ry="5.5" transform="rotate(55 88 95)" fill="#39b54a"/><ellipse cx="108" cy="91" rx="8" ry="4.5" transform="rotate(5 108 91)" fill="#6fd65c"/>
+</symbol>
+</defs>
+</svg>
+<div class="grid">
+  <figure>
+    <div class="tile" style="background:#fff1ea"><svg viewBox="0 0 120 120"><use href="#r1"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r1"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>21. Muzzle tape.</b> The cassette rounded off into a pink muzzle. Reels are nostrils, the label line is a smile.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#dff3e4"><svg viewBox="0 0 120 120"><use href="#r2"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r2"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>22. Whole kow.</b> A full cow head whose muzzle is a cassette.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#ff6b4a"><svg viewBox="0 0 120 120"><use href="#r3"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r3"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>23. Holstein tape.</b> A cassette shell in cow print with a pink reel window.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#17151a"><svg viewBox="0 0 120 120"><use href="#r4"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r4"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>24. Pixel tape.</b> The same face on an 11 by 7 pixel grid. Retro, and sharp at tiny sizes.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#ffd23f"><svg viewBox="0 0 120 120"><use href="#r5"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r5"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>25. Horned tape.</b> The plain cassette from 20 with horns and ears added. One colour.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#1f2a44"><svg viewBox="0 0 120 120"><use href="#r6"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r6"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>26. VHS snout.</b> A video tape: two big reel windows as nostrils and the tape door as a mouth.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#fbe7d3"><svg viewBox="0 0 120 120"><use href="#r7"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r7"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>27. Nose ring.</b> Line-art cassette with a gold ring hanging between the nostrils.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#f0e7ff"><svg viewBox="0 0 120 120"><use href="#r8"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r8"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>28. Close-up.</b> An app tile cropped to just the muzzle: two spoked reels and a mouth.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#ffe9a8"><svg viewBox="0 0 120 120"><use href="#r9"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r9"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>29. Tongue out.</b> A cassette with a pink tongue hanging out below.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#bfe3ff"><svg viewBox="0 0 120 120"><use href="#r10"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#r10"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>30. Tape nip.</b> The cassette face nipping a sprig of leaves. The cassette, the cow and the name in one.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

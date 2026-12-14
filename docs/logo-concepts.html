@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo concepts</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+figure{margin:0}
+.tile{border-radius:var(--radius,12px);padding:16px;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.meta{display:flex;gap:10px;align-items:center;margin-top:10px}
+.ico{width:36px;height:36px;border-radius:9px;flex:none}
+.wm{height:20px;aspect-ratio:292/100}
+figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+figcaption b{color:var(--foreground,CanvasText);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- shared wordmark: monoline, round caps -->
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" style="fill:var(--wa,currentColor)"/>
+  <circle cx="224" cy="12" r="6.5" style="fill:var(--wa,currentColor)"/>
+</symbol>
+
+<!-- 1. K over play -->
+<symbol id="m1" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#15131f"/>
+  <path d="M34 12L108 60L34 108Z" fill="#ff5a4d" stroke="#ff5a4d" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 16V104M88 16L46 60L88 104" stroke="#15131f" stroke-width="22"/>
+    <path d="M34 16V104M88 16L46 60L88 104" stroke="#fff" stroke-width="13"/>
+  </g>
+</symbol>
+
+<!-- 2. cow head -->
+<symbol id="m2" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#f3ead8"/>
+  <path d="M42 34C34 30 31 22 33 14M78 34C86 30 89 22 87 14" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="25" cy="50" rx="13" ry="8" transform="rotate(-18 25 50)" fill="#1d1a17"/>
+  <ellipse cx="95" cy="50" rx="13" ry="8" transform="rotate(18 95 50)" fill="#1d1a17"/>
+  <rect x="33" y="30" width="54" height="72" rx="25" fill="#fff" stroke="#1d1a17" stroke-width="5"/>
+  <path d="M35.5 52C36 40 44 32.5 56 32.5C60 44 54 60 40 62C37 62 35.5 58 35.5 52Z" fill="#1d1a17"/>
+  <circle cx="47" cy="55" r="3.5" fill="#fff"/>
+  <circle cx="73" cy="55" r="3.5" fill="#1d1a17"/>
+  <ellipse cx="60" cy="84" rx="24" ry="16" fill="#f5a9a0" stroke="#1d1a17" stroke-width="5"/>
+  <ellipse cx="52" cy="84" rx="3" ry="4" fill="#1d1a17"/>
+  <ellipse cx="68" cy="84" rx="3" ry="4" fill="#1d1a17"/>
+</symbol>
+
+<!-- 3. catnip sprig -->
+<symbol id="m3" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#10291d"/>
+  <path d="M60 108V90" stroke="#8ee06a" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(59 94) rotate(-22)">
+    <path d="M0 0C-24 -16 -24 -50 0 -72C24 -50 24 -16 0 0Z" fill="#8ee06a"/>
+    <path d="M0 -8V-56" stroke="#10291d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(61 94) rotate(42) scale(.72)">
+    <path d="M0 0C-24 -16 -24 -50 0 -72C24 -50 24 -16 0 0Z" fill="#c9f27a"/>
+    <path d="M0 -8V-56" stroke="#10291d" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</symbol>
+
+<!-- 4. wordmark (icon form: k + dot) -->
+<symbol id="m4" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#f6f5f2"/>
+  <path d="M40 24V96M78 50L44 74L80 96" fill="none" stroke="#16161a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="30" r="9" fill="#ff4f2e"/>
+</symbol>
+
+<!-- 5. fanned posters -->
+<symbol id="m5" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#1a1033"/>
+  <rect x="-22" y="-70" width="44" height="62" rx="7" transform="translate(60 106) rotate(-24)" fill="#7c5cff"/>
+  <rect x="-22" y="-70" width="44" height="62" rx="7" transform="translate(60 106) rotate(24)" fill="#ff5c9a"/>
+  <g transform="translate(60 106)">
+    <rect x="-22" y="-80" width="44" height="64" rx="7" fill="#ffc24a" stroke="#1a1033" stroke-width="4"/>
+    <circle cx="0" cy="-58" r="9" fill="#1a1033"/>
+    <rect x="-13" y="-38" width="26" height="4" rx="2" fill="#1a1033"/>
+    <rect x="-13" y="-30" width="16" height="4" rx="2" fill="#1a1033"/>
+  </g>
+</symbol>
+
+<!-- 6. kn monogram -->
+<symbol id="m6" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#fbe7d3"/>
+  <circle cx="60" cy="60" r="46" fill="#3a1c4d"/>
+  <path d="M34 34V84M54 55L36 70L55 84M66 55V84M66 66a11 11 0 0 1 22 0V84" fill="none" stroke="#fbe7d3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<!-- 7. segment ring -->
+<symbol id="m7" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#0a0a0b"/>
+  <g fill="none" stroke-width="11" stroke-dasharray="19 194.6">
+    <circle cx="60" cy="60" r="34" stroke="#35e0ff" transform="rotate(-86 60 60)"/>
+    <circle cx="60" cy="60" r="34" stroke="#3fe6d8" transform="rotate(-41 60 60)"/>
+    <circle cx="60" cy="60" r="34" stroke="#55ecae" transform="rotate(4 60 60)"/>
+    <circle cx="60" cy="60" r="34" stroke="#7bf086" transform="rotate(49 60 60)"/>
+    <circle cx="60" cy="60" r="34" stroke="#a8f266" transform="rotate(94 60 60)"/>
+    <circle cx="60" cy="60" r="34" stroke="#d4f24e" transform="rotate(139 60 60)"/>
+    <circle cx="60" cy="60" r="34" stroke="#2c2c31" transform="rotate(184 60 60)"/>
+    <circle cx="60" cy="60" r="34" stroke="#2c2c31" transform="rotate(229 60 60)"/>
+  </g>
+  <circle cx="60" cy="60" r="9" fill="#fff"/>
+</symbol>
+
+<!-- 8. home screen -->
+<symbol id="m8" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#ffd23f"/>
+  <path d="M60 22L98 54V96H22V54Z" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="38" y="52" width="44" height="27" rx="4" fill="#ffd23f"/>
+  <rect x="38" y="87" width="44" height="4" rx="2" fill="#6b5a1a"/>
+  <rect x="38" y="87" width="26" height="4" rx="2" fill="#ffd23f"/>
+  <circle cx="64" cy="89" r="4.5" fill="#fff"/>
+</symbol>
+
+<!-- 9. cowbell -->
+<symbol id="m9" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#e5412f"/>
+  <path d="M50 38V30a10 10 0 0 1 20 0V38" fill="none" stroke="#2a1410" stroke-width="6"/>
+  <circle cx="60" cy="97" r="8" fill="#2a1410"/>
+  <path d="M45 36H75L91 90H29Z" fill="#fff1d0" stroke="#fff1d0" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M33 76H87" stroke="#e5412f" stroke-width="4"/>
+</symbol>
+
+<!-- 10. cow-spot tile -->
+<symbol id="m10" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#ffc7d6"/>
+  <clipPath id="sq"><rect x="18" y="18" width="84" height="84" rx="22"/></clipPath>
+  <rect x="18" y="18" width="84" height="84" rx="22" fill="#fff"/>
+  <g clip-path="url(#sq)" fill="#17151a">
+    <path d="M18 18H58C64 30 54 40 44 42C34 44 34 56 22 54C18 53 18 50 18 48Z"/>
+    <path d="M102 40C88 38 78 46 80 58C82 70 92 70 102 72Z"/>
+    <path d="M40 102C36 88 46 78 58 80C70 82 76 92 72 102Z"/>
+    <path d="M56 56c6-4 14 0 12 7c-2 7-12 8-15 3c-2-4 0-8 3-10z"/>
+  </g>
+</symbol>
+</defs>
+</svg>
+
+<div class="grid">
+  <figure>
+    <div class="tile" style="background:#15131f"><svg viewBox="0 0 120 120"><use href="#m1"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m1"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>1. K-play.</b> A white K laid over a play triangle. The stem is the triangle's base and the tip shows in the K's notch.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#f3ead8"><svg viewBox="0 0 120 120"><use href="#m2"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m2"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>2. The kow.</b> A friendly cow-head mascot. Plays on the "kow" in the name.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#10291d"><svg viewBox="0 0 120 120"><use href="#m3"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m3"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>3. Nip sprig.</b> Two catnip leaves. Plays on the "nip" half: the thing you cannot stay away from.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#f6f5f2;color:#16161a;--wa:#ff4f2e"><svg viewBox="0 0 292 100" style="height:auto;width:78%;aspect-ratio:auto"><use href="#wm"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m4"/></svg><svg class="wm" viewBox="0 0 292 100" style="--wa:#ff4f2e"><use href="#wm"/></svg></div>
+    <figcaption><b>4. Wordmark only.</b> Monoline lowercase letters, the "o" a solid record dot. No symbol; the icon is the k plus the dot.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#1a1033"><svg viewBox="0 0 120 120"><use href="#m5"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m5"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>5. Poster fan.</b> Three posters held like a hand of cards: your library, ready to pick from.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#fbe7d3"><svg viewBox="0 0 120 120"><use href="#m6"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m6"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>6. kn seal.</b> A round badge with a lowercase "kn" monogram. Quiet and classic, like a record label.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#0a0a0b"><svg viewBox="0 0 120 120"><use href="#m7"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m7"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>7. Segment ring.</b> A ring of stream segments, six loaded and two to come. A nod to the HLS/DASH engine.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#ffd23f"><svg viewBox="0 0 120 120"><use href="#m8"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m8"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>8. Home screen.</b> A house whose window is a screen with a scrub bar: your media, served from home.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#e5412f"><svg viewBox="0 0 120 120"><use href="#m9"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m9"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>9. Cowbell.</b> A bold cowbell. The cow reference without drawing a cow, and it stays clear at small sizes.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#ffc7d6"><svg viewBox="0 0 120 120"><use href="#m10"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#m10"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>10. Spots.</b> An app tile in Holstein cow print. Pure pattern, no letter and no object.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

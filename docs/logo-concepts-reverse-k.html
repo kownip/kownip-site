@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo concepts, reverse k</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+@media (max-width:500px){.grid{grid-template-columns:1fr}}
+figure{margin:0}
+.tile{border-radius:var(--radius,12px);padding:16px;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.meta{display:flex;gap:10px;align-items:center;margin-top:10px}
+.tile,.ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ico{width:36px;height:36px;border-radius:9px;flex:none}
+.wm{height:20px;aspect-ratio:292/100}
+figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+figcaption b{color:var(--foreground,CanvasText);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- shared wordmark: monoline, round caps -->
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" style="fill:var(--wa,currentColor)"/>
+  <circle cx="224" cy="12" r="6.5" style="fill:var(--wa,currentColor)"/>
+</symbol>
+
+<filter id="b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="b7" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="88" cy="30" r="62"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="aur" gradientUnits="userSpaceOnUse" x1="34" y1="20" x2="88" y2="100"><stop offset="0" stop-color="#d6f58a"/><stop offset=".5" stop-color="#9fd35c"/><stop offset="1" stop-color="#1e9a96"/></linearGradient>
+<linearGradient id="art" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b44c"/><stop offset=".55" stop-color="#c8492c"/><stop offset="1" stop-color="#3a1220"/></linearGradient>
+<radialGradient id="vig"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></radialGradient>
+<clipPath id="lens"><circle cx="60" cy="60" r="30"/></clipPath>
+<clipPath id="gs"><rect x="18" y="18" width="84" height="84" rx="24"/></clipPath>
+<symbol id="k1" viewBox="0 0 120 120"><rect width="120" height="120" fill="#15131f"/><rect x="20" y="20" width="80" height="80" rx="12" fill="#ff5a4d"/><path d="M14 38L72 60L14 82Z" fill="#15131f"/></symbol>
+<symbol id="k2" viewBox="0 0 120 120"><rect width="120" height="120" fill="#101412"/><path d="M84 18V102M34 22L74 60L34 98" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 43L55 60L26 77Z" fill="#9fd35c" stroke="#9fd35c" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="k3" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><ellipse cx="40" cy="40" rx="40" ry="30" fill="rgba(110,170,70,.85)" filter="url(#b14)"/><ellipse cx="88" cy="92" rx="36" ry="28" fill="rgba(30,125,130,.8)" filter="url(#b14)"/><rect width="100%" height="100%" fill="url(#vig)"/><path d="M28 26L72 60L28 94Z" fill="url(#aur)" stroke="url(#aur)" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(0,0,0,.25)"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+<symbol id="k4" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f6f5f2"/><path d="M82 20V100" stroke="#16161a" stroke-width="14"/><path d="M30 42L70 71L30 100Z" fill="#ff4f2e"/></symbol>
+<symbol id="k5" viewBox="0 0 120 120"><rect width="120" height="120" fill="#0d1b3e"/><path d="M26 28L74 60L26 92Z" fill="none" stroke="#7fd4ff" stroke-width="7" stroke-linejoin="round"/><path d="M90 22V98" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="k6" viewBox="0 0 120 120"><rect width="120" height="120" fill="#ffd23f"/><path d="M84 14V106" stroke="#1b1b1b" stroke-width="16"/><path d="M32 52L70 79L32 106Z" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="k4w" viewBox="0 0 292 120"><rect width="292" height="120" fill="#f6f5f2"/><path d="M76 24V94" stroke="#16161a" stroke-width="11"/><path d="M34 58L68 76L34 94Z" fill="#ff4f2e"/><text x="90" y="94" font-family="Inter,system-ui,-apple-system,sans-serif" font-weight="600" font-size="64" letter-spacing="-1.5" fill="#16161a">ownip</text></symbol>
+</defs>
+</svg>
+<div class="grid">
+  <figure>
+    <div class="tile" style="background:#15131f;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#k1"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#k1"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>A. Cut block.</b> A solid block with a play triangle cut in from the left. What is left over is a reversed K: stem on the right, two arms.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#101412;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#k2"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#k2"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>B. Play in the notch.</b> A reversed K in white strokes with a play triangle sitting in its notch, in kow’s data hue.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#000;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#k3"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#k3"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>C. Play and bar.</b> The fewest parts: a play triangle whose tip meets a glass stem. In kow’s glass and moss gradient.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#f6f5f2;padding:0 16px;overflow:hidden"><svg viewBox="0 0 292 120" style="height:auto;width:100%;aspect-ratio:auto"><use href="#k4w"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#k4"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>D. Wordmark.</b> The name with the reversed k as its first letter: a play triangle for the arms, then “ownip” in Inter.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#0d1b3e;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#k5"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#k5"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>E. Line art.</b> An outlined play triangle and a separate stem, in two colours.</figcaption>
+  </figure>
+  <figure>
+    <div class="tile" style="background:#ffd23f;padding:0 16px;overflow:hidden"><svg viewBox="0 0 120 120"><use href="#k6"/></svg></div>
+    <div class="meta"><svg class="ico" viewBox="0 0 120 120"><use href="#k6"/></svg><svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg></div>
+    <figcaption><b>F. Lowercase.</b> A tall stem with the play triangle low on it, like a lowercase k. One colour.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

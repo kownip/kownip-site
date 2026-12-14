@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kownip logo: soft play, full height</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+.tile{border-radius:var(--radius,12px);background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);height:300px;display:flex;align-items:center;justify-content:center}
+.tile svg{height:100%;aspect-ratio:1}
+.row{display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.row svg.i{border-radius:22%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);flex:none}
+.wm{height:22px;aspect-ratio:292/100}
+p{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted-foreground,GrayText)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="wm" viewBox="0 0 292 100">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8V70M34 30L11 52L35 70"/>
+    <path d="M108 30L120 70L131 40L142 70L154 30"/>
+    <path d="M170 30V70M170 48a18 18 0 0 1 36 0V70"/>
+    <path d="M224 30V70"/>
+    <path d="M242 30V92"/>
+    <circle cx="262" cy="50" r="20"/>
+  </g>
+  <circle cx="72" cy="50" r="24.5" fill="currentColor"/>
+  <circle cx="224" cy="12" r="6.5" fill="currentColor"/>
+</symbol>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="aur" gradientUnits="userSpaceOnUse" x1="24" y1="18" x2="78" y2="102"><stop offset="0" stop-color="#d6f58a"/><stop offset=".5" stop-color="#9fd35c"/><stop offset="1" stop-color="#1e9a96"/></linearGradient>
+<symbol id="sp" viewBox="0 0 120 120"><rect width="120" height="120" fill="#000"/><path d="M36.75 28.25L68.5 60L36.75 91.75" fill="none" stroke="url(#aur)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="18" width="16" height="84" rx="8" fill="rgba(255,255,255,.16)" stroke="url(#edge)" stroke-width="1.5"/></symbol>
+</defs>
+</svg>
+<div class="tile"><svg viewBox="0 0 120 120"><use href="#sp"/></svg></div>
+<div class="row">
+  <svg class="i" width="64" height="64" viewBox="0 0 120 120"><use href="#sp"/></svg>
+  <svg class="i" width="36" height="36" viewBox="0 0 120 120"><use href="#sp"/></svg>
+  <svg class="i" width="20" height="20" viewBox="0 0 120 120"><use href="#sp"/></svg>
+  <svg class="wm" viewBox="0 0 292 100"><use href="#wm"/></svg>
+</div>
+<p>Plain filled chevron in the moss gradient, with the glass bar.</p>
+</body>
+</html>

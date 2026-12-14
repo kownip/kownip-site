@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kownip: your films, from home</title>
+<meta name="description" content="kownip is a self-hosted media server. It streams the films and shows on your own drives to any screen, in the quality you ripped them.">
+<link rel="preload" href="../shared/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/kow-tokens.css">
+<link rel="stylesheet" href="../shared/kow-schemes.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --m: clamp(20px, 3vw, 40px); --wide: 1360px; }
+  .frame { width: min(100% - 2 * var(--m), var(--wide)); margin-inline: auto; }
+
+  /* header: wordmark, three links, one action */
+  .top { display: flex; align-items: center; gap: 32px; padding-block: 24px; }
+  .word { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
+  .top nav { display: flex; gap: 28px; margin-left: auto; font-size: 16px; }
+  .top nav a { text-decoration: none; color: var(--muted); }
+  .top nav a:hover { color: var(--text); }
+  .top .btn { min-height: 44px; }
+
+  /* hero: headline upper left, the live home screen on the right */
+  .hero { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 4vw, 72px); align-items: center; padding-block: clamp(32px, 6vh, 72px) clamp(72px, 12vh, 140px); }
+  .hero h1 { font-size: clamp(48px, 5.4vw, 84px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 700; }
+  .hero .lede { margin-top: 36px; font-size: 19px; max-width: 34ch; color: var(--text); }
+  .hero .acts { margin-top: 36px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .hero .acts a.link { color: var(--muted); }
+
+  /* the stage: kow's backdrop glow, the one place the brand's blurred fields appear */
+  .stage { position: relative; isolation: isolate; padding: clamp(20px, 3vw, 40px); border-radius: 28px; background: var(--ground); overflow: hidden; }
+  .stage .glow { position: absolute; inset: 0; z-index: -1; filter: blur(70px); }
+  .stage .glow i { position: absolute; border-radius: 50%; transition: background-color var(--dur-wash) var(--ease-out); }
+  .glow i:nth-child(1) { width: 70%; height: 60%; left: -10%; top: -8%; background: var(--backdrop-1); }
+  .glow i:nth-child(2) { width: 60%; height: 70%; right: -14%; top: 20%; background: var(--backdrop-2); }
+  .glow i:nth-child(3) { width: 55%; height: 45%; left: 20%; bottom: -16%; background: var(--backdrop-3); }
+
+  /* --- interface fragments: kow's own material and conventions --- */
+  [data-ui] { font-size: 14.5px; line-height: 1.4; }
+  .panel { position: relative; border-radius: var(--radius-panel); background: linear-gradient(var(--surface-base), var(--surface-base)), var(--surface-fill); box-shadow: inset 0 0 0 1px var(--surface-line); }
+  .panel::before { content: ""; position: absolute; left: 1px; right: 1px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--surface-edge) 14%, var(--surface-edge) 86%, transparent); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: var(--control-height); padding: 0 16px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .pill.play { background: #fff; color: #000; border-color: #fff; }
+  .pill:hover { border-color: var(--glass-edge-hover); }
+
+  .resume { display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; }
+  .resume figure { margin: 0; position: relative; }
+  .resume figure img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; filter: grayscale(1) contrast(1.05); }
+  .resume .body { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .resume h3 { font-size: 26.5px; letter-spacing: -0.02em; line-height: 1.1; }
+  .resume .meta { color: var(--muted); }
+  .bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; margin-top: auto; }
+  .bar b { display: block; height: 100%; width: 64%; background: var(--accent); transition: background-color var(--dur-wash) var(--ease-out); }
+  .resume .left { color: var(--muted); font-size: 13px; }
+  .resume .row { display: flex; gap: 8px; margin-top: 6px; }
+
+  .rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .rail a { display: block; text-decoration: none; }
+  .rail img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-tile); box-shadow: inset 0 0 0 1px var(--surface-line); }
+  .rail span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .rail strong { display: block; font-size: 14.5px; color: var(--text); font-weight: 600; }
+
+  /* the scheme picker: kow's real setting, and the page's one live thing */
+  .schemes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; border: 0; padding: 0; }
+  .schemes legend { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; padding: 0; }
+  .schemes label { position: relative; display: inline-flex; align-items: center; gap: 8px; height: var(--control-height); padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); cursor: pointer; font-weight: 600; }
+  .schemes label:has(input:checked) { background: #fff; color: #000; border-color: #fff; }
+  .schemes label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .schemes input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .schemes i { width: 16px; height: 16px; border-radius: 50%; }
+
+  /* search: the heading is a line you can type in */
+  .search { padding-block: clamp(120px, 14vw, 200px); }
+  .search h2, .sheet h2 { font-size: clamp(30px, 2.6vw, 40px); letter-spacing: -0.03em; line-height: 1.1; font-weight: 700; }
+  .search .q { display: block; width: 100%; margin-top: 28px; background: none; border: 0; color: var(--text); font: inherit; font-weight: 700; font-size: clamp(48px, 8vw, 132px); letter-spacing: -0.045em; line-height: 1.05; caret-color: var(--accent); padding: 0; }
+  .search .q:focus { outline: none; }
+  .search .q:focus-visible { outline: none; box-shadow: 0 4px 0 -1px var(--accent); }
+  .search .split { display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 64px; margin-top: 48px; align-items: end; }
+  .results { padding: 8px; display: grid; gap: 4px; min-height: 248px; align-content: start; }
+  .results a { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; padding: 8px; border-radius: var(--radius-nested); text-decoration: none; }
+  .results a:hover, .results a:focus-visible { background: var(--glass-row-hover); }
+  .results img { width: 40px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; }
+  .results .noart { width: 40px; aspect-ratio: 2 / 3; border-radius: 6px; background: var(--raised); }
+  .results small { display: block; color: var(--muted); font-size: 13px; }
+  .results .tag { font-size: 13px; color: var(--muted); }
+  .results .none { padding: 14px; color: var(--muted); }
+  .tries { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .tries p { color: var(--muted); }
+  .tries button { background: none; border: 0; color: var(--text); font: inherit; font-size: 17px; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--control); }
+  .tries button:hover { text-decoration-color: var(--accent); }
+
+  /* the details sheet with notes in both margins */
+  .sheet { padding-block: 0 clamp(96px, 10vw, 160px); }
+  .sheet .plate { display: grid; grid-template-columns: 1fr 400px 1fr; gap: 48px; align-items: start; }
+  .sheet .notes { position: relative; display: grid; gap: 0; }
+  .sheet .notes.l { text-align: right; }
+  .note { padding: 14px 0; max-width: 30ch; }
+  .notes.l .note { margin-left: auto; }
+  .note h3 { font-size: 18px; font-weight: 600; }
+  .note p { font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .notes.l .head { padding-bottom: 32px; }
+  .details { padding: 22px; display: grid; gap: 18px; }
+  .details header { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; }
+  .details header img { border-radius: 8px; aspect-ratio: 2/3; object-fit: cover; }
+  .details h3 { font-size: 18.5px; }
+  .details header p { color: var(--muted); font-size: 13px; }
+  .details dl { margin: 0; display: grid; gap: 2px; }
+  .details .well { padding: 12px 14px; border-radius: var(--radius-nested); background: var(--well); display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+  .details dt { color: var(--muted); }
+  .details dd { margin: 0; }
+  .direct { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: var(--radius-nested); background: var(--pill-positive-bg); color: var(--pill-positive-ink); font-weight: 600; }
+  .direct span { font-weight: 400; color: var(--muted); }
+
+  /* closing: the first screen of the product, already open */
+  .start { background: var(--accent); color: #000; min-height: 90svh; display: grid; align-items: center; transition: background-color var(--dur-wash) var(--ease-out); }
+  .start .frame { display: grid; grid-template-columns: 5fr 1fr 5fr; padding-block: 96px; align-items: end; }
+  .start h2 { font-size: clamp(56px, 7vw, 112px); line-height: 0.92; letter-spacing: -0.045em; font-weight: 800; }
+  .start .after { margin-top: 28px; font-size: 18px; max-width: 34ch; }
+  .dialog { grid-column: 3; background: #121212; color: var(--text); border-radius: var(--radius-panel); padding: 26px; box-shadow: var(--shadow-float), inset 0 1px 0 var(--glass-edge); display: grid; gap: 18px; max-width: 460px; }
+  .dialog h3 { font-size: 22px; letter-spacing: -0.01em; }
+  .dialog label { display: grid; gap: 8px; font-size: 14.5px; color: var(--muted); }
+  .dialog input[type=text] { height: 44px; border-radius: 12px; border: 1px solid var(--glass-line); background: var(--well); color: var(--text); font: inherit; font-size: 16px; padding: 0 14px; }
+  .seg { display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--well); border: 1px solid var(--glass-line); }
+  .seg label { position: relative; display: grid; place-items: center; height: 36px; border-radius: 999px; color: var(--text); font-weight: 600; cursor: pointer; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg label:has(input:checked) { background: #fff; color: #000; }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dialog .btn { width: 100%; min-height: 48px; }
+  .dialog .hint { font-size: 13px; color: var(--muted); }
+
+  /* footer: the last rows of a board of tiles */
+  .tiles { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px; }
+  .tile { background: var(--surface); border-radius: 16px; padding: 24px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+  .t-say { grid-column: span 4; } .t-nav { grid-column: span 3; } .t-where { grid-column: span 2; } .t-mail { grid-column: span 3; }
+  .t-say p { font-size: 22px; letter-spacing: -0.01em; line-height: 1.3; }
+  .t-say small, .tile small { font-size: 13px; color: var(--muted); }
+  .t-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .t-nav a, .t-mail a { text-decoration: none; }
+  .t-nav a:hover, .t-mail a:hover { color: var(--accent); }
+  .t-mail a { font-size: 20px; }
+  .t-name { grid-column: span 8; min-height: 320px; background: var(--text); color: #000; display: grid; place-items: center; }
+  .t-name span { font-size: 11vw; font-weight: 800; letter-spacing: -0.06em; line-height: 1; }
+  .t-go { grid-column: span 4; min-height: 320px; background: var(--accent); color: #000; text-decoration: none; transition: background-color var(--dur-wash) var(--ease-out); }
+  .t-go p { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .t-go svg { align-self: flex-end; transition: transform var(--dur-base) var(--ease-out); }
+  .t-go:hover svg { transform: translate(6px, -6px); }
+  .credits { max-width: 75ch; grid-column: 1 / -1; padding: 16px 16px 24px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .top nav { display: none; }
+    .top .btn { margin-left: auto; }
+    .hero { grid-template-columns: 1fr; }
+    .search .split { grid-template-columns: 1fr; gap: 32px; }
+    .tries { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+    .tries p { width: 100%; }
+    .tries button { background: var(--surface); text-decoration: none; padding: 0 16px; min-height: 44px; border-radius: 999px; }
+    .sheet .plate { grid-template-columns: 1fr; gap: 24px; }
+    .sheet .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .sheet .notes.l { text-align: left; order: -1; }
+    .notes.l .note { margin-left: 0; }
+    .notes.l .head { grid-column: 1 / -1; padding-bottom: 8px; }
+    .details { max-width: 400px; }
+    .start .frame { grid-template-columns: 1fr; gap: 48px; }
+    .dialog { grid-column: 1; }
+    .tiles { grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
+    .t-name { grid-column: 1 / -1; order: -2; min-height: 160px; }
+    .t-name span { font-size: 22vw; }
+    .t-go { grid-column: 1 / -1; order: -1; min-height: 180px; }
+    .t-nav, .t-mail, .t-where, .t-say { grid-column: span 1; min-height: 180px; padding: 20px; }
+    .t-say p { font-size: 18px; }
+    .t-mail a { font-size: 16px; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 560px) {
+    .resume { grid-template-columns: 1fr; }
+    .resume figure img { aspect-ratio: 16 / 9; }
+    .rail { grid-template-columns: repeat(3, 1fr); }
+    .rail a:nth-child(4) { display: none; }
+    .search .q { font-size: 11vw; }
+  }
+
+  /* entrances: parts of each section rise once as it arrives */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rise { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+    .js .rise.in { opacity: 1; transform: none; }
+    .hero h1 .ln { display: block; overflow: clip; padding-bottom: 0.06em; }
+    .hero h1 .ln > span { display: block; animation: up 900ms var(--ease-out) both; }
+    .hero h1 .ln:nth-child(2) > span { animation-delay: 110ms; }
+    @keyframes up { from { transform: translateY(105%); } }
+  }
+</style>
+</head>
+<body>
+<header class="frame top">
+  <a class="word" href="#">kownip</a>
+  <nav aria-label="Main">
+    <a href="/docs/">Docs</a>
+    <a href="/docs/dev/">Developers</a>
+    <a href="https://github.com/kownip">GitHub</a>
+  </nav>
+  <a class="btn" href="/docs/getting-started/install/">Install</a>
+</header>
+
+<main>
+  <section class="frame hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1"><span class="ln"><span>Your films,</span></span><span class="ln"><span>from home.</span></span></h1>
+      <p class="lede rise" style="--i:2">kownip is a self-hosted media server. It streams the films and shows on your own drives to any screen, in the quality you ripped them.</p>
+      <div class="acts rise" style="--i:3">
+        <a class="btn" href="/docs/getting-started/install/">Read the install guide</a>
+        <a class="link" href="/docs/">How it works</a>
+      </div>
+    </div>
+
+    <div class="stage rise" style="--i:1">
+      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div data-ui aria-label="The kownip home screen">
+        <article class="panel resume">
+          <figure><img src="../assets/general-enlist.jpg" width="1772" height="1412" alt="Buster Keaton at a recruiting office window in The General" fetchpriority="high"></figure>
+          <div class="body">
+            <p class="meta">Continue watching</p>
+            <h3>The General</h3>
+            <p class="meta">1926 · Comedy · 1 h 18 min</p>
+            <div class="bar" role="img" aria-label="64% watched"><b></b></div>
+            <p class="left">28 min left</p>
+            <div class="row"><button class="pill play" type="button">Resume</button><button class="pill" type="button">Details</button></div>
+          </div>
+        </article>
+        <div class="rail">
+          <a href="#"><img src="../assets/metropolis-poster.jpg" width="1008" height="1328" alt="Metropolis poster by Boris Bilinski"><strong>Metropolis</strong><span>1927</span></a>
+          <a href="#"><img src="../assets/notld-poster.jpg" width="917" height="1319" alt="Night of the Living Dead poster"><strong>Night of the Living Dead</strong><span>1968</span></a>
+          <a href="#"><img src="../assets/trip-moon.jpg" width="1181" height="914" alt="The rocket lodged in the moon's eye, A Trip to the Moon"><strong>A Trip to the Moon</strong><span>1902</span></a>
+          <a href="#"><img src="../assets/caligari-poster.jpg" width="1920" height="1428" alt="The Cabinet of Dr. Caligari poster"><strong>Dr. Caligari</strong><span>1920</span></a>
+        </div>
+      </div>
+      <fieldset class="schemes" data-ui>
+        <legend>Colour scheme, as in the app</legend>
+        <label><input type="radio" name="scheme" value="moss" checked><i style="background:#9fd35c"></i>Moss</label>
+        <label><input type="radio" name="scheme" value="ocean"><i style="background:#5fb7e8"></i>Ocean</label>
+        <label><input type="radio" name="scheme" value="canyon"><i style="background:#f0b44c"></i>Canyon</label>
+        <label><input type="radio" name="scheme" value="nebula"><i style="background:#b79cf2"></i>Nebula</label>
+        <label><input type="radio" name="scheme" value="blossom"><i style="background:#f08fb0"></i>Blossom</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="frame search" aria-labelledby="search-h">
+    <h2 id="search-h" class="rise">Search the whole house</h2>
+    <label class="sr-only" for="q">Search the sample library</label>
+    <input class="q rise" style="--i:1" id="q" type="search" value="keaton" autocomplete="off" spellcheck="false" data-ui>
+    <div class="split">
+      <div class="panel results rise" style="--i:2" data-ui aria-live="polite" id="results"></div>
+      <div class="tries rise" style="--i:3">
+        <p>Titles, people, years, and the file itself:</p>
+        <button type="button">moon</button>
+        <button type="button">1920s</button>
+        <button type="button">2160p</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame sheet" aria-labelledby="sheet-h">
+    <div class="plate">
+      <div class="notes l">
+        <div class="head rise"><h2 id="sheet-h">Every track, kept</h2></div>
+        <div class="note rise" style="--i:1"><h3>Read from the file</h3><p>Video, audio and subtitle tracks come from the file itself, not a guess from its name.</p></div>
+        <div class="note rise" style="--i:2"><h3>Not re-encoded</h3><p>The picture you ripped is the picture you watch. Remuxed on the fly into a stream.</p></div>
+        <div class="note rise" style="--i:3"><h3>Every language</h3><p>All audio and subtitle tracks stay, including image subtitles.</p></div>
+      </div>
+      <div class="panel details rise" style="--i:1" data-ui aria-label="The details sheet for Metropolis">
+        <header>
+          <img src="../assets/metropolis-poster.jpg" width="1008" height="1328" alt="">
+          <div><h3>Metropolis</h3><p>1927 · Science fiction · 2 h 33 min</p></div>
+        </header>
+        <dl>
+          <div class="well"><dt>Video</dt><dd>H.264 1080p · 24 fps</dd></div>
+          <div class="well"><dt>Audio</dt><dd>FLAC 2.0 · original score<br>AAC 2.0 · commentary</dd></div>
+          <div class="well"><dt>Subtitles</dt><dd>English, German, French, Spanish</dd></div>
+          <div class="well"><dt>File</dt><dd>MKV · 14.6 GB</dd></div>
+          <div class="well"><dt>Stored on</dt><dd>attic</dd></div>
+        </dl>
+        <p class="direct">Plays as it is <span>in this browser</span></p>
+      </div>
+      <div class="notes r">
+        <div class="note rise" style="--i:2"><h3>Honest about playback</h3><p>Each title says whether it plays as it is on the screen you're using, and why not if it doesn't.</p></div>
+        <div class="note rise" style="--i:3"><h3>Several servers</h3><p>Files on the attic machine and the basement one show up as one library.</p></div>
+        <div class="note rise" style="--i:4"><h3>Matched for you</h3><p>Posters, cast and summaries come from TMDB and TVDB once the folder is scanned.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="start" aria-labelledby="start-h">
+    <div class="frame">
+      <div>
+        <h2 id="start-h" class="rise">Start with<br>one folder.</h2>
+        <p class="after rise" style="--i:1">Install the server, name a library and point it at your films. kownip scans the folder and the library fills in while you watch.</p>
+      </div>
+      <form class="dialog rise" style="--i:2" data-ui action="/docs/getting-started/install/" aria-label="Add a library">
+        <h3>Add a library</h3>
+        <label>Name<input type="text" name="name" value="Films"></label>
+        <label>Folder<input type="text" name="path" value="/srv/media/films"></label>
+        <div class="seg" role="radiogroup" aria-label="Library type">
+          <label><input type="radio" name="kind" value="movies" checked>Movies</label>
+          <label><input type="radio" name="kind" value="shows">Shows</label>
+        </div>
+        <button class="btn" type="submit">Read the install guide</button>
+        <p class="hint">This is a preview of the app. The guide walks you through it on your own server.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="tiles">
+  <div class="tile t-say"><p>A media server for the films and shows you already own.</p><small>kownip is pre-alpha.</small></div>
+  <div class="tile t-nav"><ul><li><a href="/docs/">User guide</a></li><li><a href="/docs/dev/">Developer docs</a></li><li><a href="/docs/dev/api/">API</a></li><li><a href="https://github.com/kownip">GitHub</a></li></ul></div>
+  <div class="tile t-where"><p>Runs on your own machine.</p><small>Linux, macOS</small></div>
+  <div class="tile t-mail"><small>Write to us</small><a href="mailto:hello@kownip.com">hello@kownip.com</a></div>
+  <div class="tile t-name" aria-hidden="true"><span>kownip</span></div>
+  <a class="tile t-go" href="/docs/getting-started/install/"><p>Install it<br>tonight</p><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M14 42 42 14M18 14h24v24"/></svg></a>
+  <p class="credits">Sample library: public-domain films. Pictures from Wikimedia Commons: The General still (public domain), Metropolis poster by Boris Bilinski (public domain), Night of the Living Dead poster (public domain), A Trip to the Moon frame (public domain), Das Cabinet des Dr. Caligari poster by Stahl and Arpke (public domain).</p>
+</footer>
+
+<script type="module">
+  document.documentElement.classList.add('js')
+  // scheme picker: kow's own data-scheme switch
+  for (const r of document.querySelectorAll('input[name=scheme]')) r.addEventListener('change', () => {
+    if (r.value === 'moss') delete document.documentElement.dataset.scheme
+    else document.documentElement.dataset.scheme = r.value
+  })
+  // search over the sample library
+  const lib = [
+    { t: 'The General', y: 1926, who: 'Buster Keaton, Marion Mack', v: 'HEVC 2160p', img: 'general-enlist.jpg', on: 'attic' },
+    { t: 'Sherlock Jr.', y: 1924, who: 'Buster Keaton, Kathryn McGuire', v: 'H.264 1080p', img: '', on: 'attic' },
+    { t: 'Metropolis', y: 1927, who: 'Brigitte Helm, Gustav Fröhlich', v: 'H.264 1080p', img: 'metropolis-poster.jpg', on: 'attic' },
+    { t: 'A Trip to the Moon', y: 1902, who: 'Georges Méliès', v: 'AV1 1080p', img: 'trip-moon.jpg', on: 'basement' },
+    { t: 'The Cabinet of Dr. Caligari', y: 1920, who: 'Werner Krauss, Conrad Veidt', v: 'H.264 1080p', img: 'caligari-poster.jpg', on: 'basement' },
+    { t: 'Night of the Living Dead', y: 1968, who: 'Duane Jones, Judith O’Dea', v: 'HEVC 2160p', img: 'notld-poster.jpg', on: 'attic' },
+  ]
+  const q = document.getElementById('q'), out = document.getElementById('results')
+  const match = (s, x) => { s = s.trim().toLowerCase(); if (!s) return true
+    const dec = s.match(/^(\d{3})0s$/); if (dec) return String(x.y).startsWith(dec[1])
+    return [x.t, x.who, x.v, String(x.y)].some(f => f.toLowerCase().includes(s)) }
+  const draw = () => { const hits = lib.filter(x => match(q.value, x)).slice(0, 4)
+    out.innerHTML = hits.length ? hits.map(x => `<a href="#">${x.img ? `<img src="../assets/${x.img}" alt="" width="40" height="60">` : '<i class="noart"></i>'}<span>${x.t}<small>${x.y} · ${x.who}</small></span><span class="tag">${x.v} · ${x.on}</span></a>`).join('')
+      : `<p class="none">Nothing in the sample library matches “${q.value.replace(/[<>&]/g, '')}”.</p>` }
+  q.addEventListener('input', draw); draw()
+  for (const b of document.querySelectorAll('.tries button')) b.addEventListener('click', () => { q.value = b.textContent; draw(); q.focus() })
+  // entrances
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -10% 0px' })
+  document.querySelectorAll('.rise').forEach(el => io.observe(el))
+</script>
+</body>
+</html>

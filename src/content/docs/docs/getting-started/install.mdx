@@ -1,0 +1,113 @@
+---
+title: Install kownip
+description: Start the kownip server with Docker, then open the web app and create the first admin.
+sidebar:
+  label: Install
+  order: 1
+---
+
+import { Steps, Tabs, TabItem, Aside, LinkCard, CardGrid } from '@astrojs/starlight/components'
+
+kownip runs as one container. It reads your media folder and keeps everything it knows in a config folder of its own.
+
+<Aside type="caution" title="Before you start">
+kownip is pre-alpha. The only image is `unstable`, built from every change, and there is no `stable` tag until the
+first release. The database layout still changes, and an older config folder is not upgraded.
+</Aside>
+
+## What you need
+
+- A machine that runs Docker, on **amd64** or **arm64**.
+- A folder of films or shows. kownip only reads it.
+- An empty folder for kownip's config: the database, settings, logs and transcode cache.
+- Optional: a GPU for hardware transcoding. Software transcoding works without one.
+
+## Start the server
+
+<Steps>
+
+1. **Make the config folder.** Any path works. This guide uses `/srv/kownip/config`.
+
+   ```sh
+   mkdir -p /srv/kownip/config
+   ```
+
+2. **Start the container.** Replace `/path/to/media` with the folder that holds your films or shows. The media
+   folder is mounted read-only.
+
+   <Tabs syncKey="run">
+     <TabItem label="docker run">
+     ```sh
+     docker run -d --name kownip \
+       -p 23976:23976 \
+       -v /srv/kownip/config:/config \
+       -v /path/to/media:/media:ro \
+       -e PUID=1000 -e PGID=1000 \
+       ghcr.io/kownip/kownip:unstable
+     ```
+     </TabItem>
+     <TabItem label="Compose">
+     ```yaml title="compose.yaml"
+     services:
+       kownip:
+         image: ghcr.io/kownip/kownip:unstable
+         ports:
+           - "23976:23976"
+         volumes:
+           - /srv/kownip/config:/config
+           - /path/to/media:/media:ro
+         environment:
+           PUID: "1000"
+           PGID: "1000"
+         restart: unless-stopped
+     ```
+     ```sh
+     docker compose up -d
+     ```
+     </TabItem>
+   </Tabs>
+
+3. **Open the web app** at `http://<host>:23976/app/`, where `<host>` is the machine running kownip. The first
+   screen asks you to create the admin account. See [First run](/docs/getting-started/first-run/).
+
+</Steps>
+
+## Good to know
+
+| | |
+|---|---|
+| **Port** | kownip listens on `23976`. HTTPS on a second port is optional; see the [settings reference](/docs/configuration/settings/). |
+| **All state is in `/config`** | The database, the settings file, logs and the transcode cache. Back up that folder. |
+| **Never root** | kownip starts as `PUID`:`PGID` (default `1000:1000`) and gives `/config` to that user. Pick the IDs that can read your media. |
+| **ffmpeg is included** | Transcoding and HDR tone mapping work with no GPU. |
+| **Pin a build** | Every change is also published as `:sha-<7 chars>`, if you want to stay on one. |
+
+## Hardware transcoding
+
+kownip remuxes files that a screen can play as they are, and transcodes only the ones it cannot. To transcode on a GPU,
+pass the device into the container.
+
+<Tabs syncKey="gpu">
+  <TabItem label="Intel and AMD">
+  ```sh ins="--device /dev/dri"
+  docker run -d --name kownip --device /dev/dri \
+    ...
+  ```
+  </TabItem>
+  <TabItem label="NVIDIA">
+  Needs the NVIDIA container runtime.
+  ```sh ins="--gpus all"
+  docker run -d --name kownip --gpus all \
+    ...
+  ```
+  </TabItem>
+</Tabs>
+
+Then choose the method in the admin portal under **Playback**, or set `KOWNIP_TRANSCODE_HWACCEL`.
+
+## Next
+
+<CardGrid>
+  <LinkCard title="First run" description="Create the admin account and sign in." href="/docs/getting-started/first-run/" />
+  <LinkCard title="Add a library" description="Point kownip at your films or shows." href="/docs/getting-started/add-library/" />
+</CardGrid>

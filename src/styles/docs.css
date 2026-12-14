@@ -1,0 +1,208 @@
+/* Starlight dressed in kow's materials (pinned tokens in kow/). Dark only, like kow.
+   Layers as kow splits them: glass for the navigation layer (the floating header, the lit sidebar item, the search
+   pill), quiet Surfaces for content (cards, code, asides), colour only for state and links. */
+
+:root,
+:root[data-theme='dark'] {
+  --sl-font: var(--font);
+  --sl-font-mono: var(--mono);
+
+  /* neutral greys from kow (no blue cast) */
+  --sl-color-white: #fff;
+  --sl-color-gray-1: #ededed;
+  --sl-color-gray-2: var(--muted);
+  --sl-color-gray-3: #a3a3a3;
+  --sl-color-gray-4: #6b6b6b;
+  --sl-color-gray-5: var(--raised);
+  --sl-color-gray-6: var(--surface);
+  --sl-color-black: var(--ground);
+
+  --sl-color-accent-low: var(--pill-positive-bg);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: color-mix(in srgb, var(--accent) 70%, #fff);
+
+  --sl-color-text: var(--muted);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-text-invert: #000;
+  --sl-color-bg: var(--ground);
+  --sl-color-bg-nav: transparent;
+  --sl-color-bg-sidebar: transparent;
+  --sl-color-bg-inline-code: rgba(255, 255, 255, 0.08);
+  --sl-color-hairline-light: var(--surface-line);
+  --sl-color-hairline: var(--rule);
+  --sl-color-hairline-shade: var(--rule);
+  --sl-color-backdrop-overlay: var(--scrim);
+
+  /* asides: note is neutral, tip carries the accent, caution and danger use kow's status pills */
+  --sl-color-blue-low: rgba(255, 255, 255, 0.05);
+  --sl-color-blue: #e6e6e6;
+  --sl-color-blue-high: #fff;
+  --sl-color-purple-low: var(--pill-positive-bg);
+  --sl-color-purple: var(--accent);
+  --sl-color-purple-high: var(--pill-positive-ink);
+  --sl-color-green-low: var(--pill-positive-bg);
+  --sl-color-green: var(--positive);
+  --sl-color-green-high: var(--pill-positive-ink);
+  --sl-color-orange-low: var(--pill-warning-bg);
+  --sl-color-orange: var(--warning);
+  --sl-color-orange-high: var(--pill-warning-ink);
+  --sl-color-red-low: var(--pill-negative-bg);
+  --sl-color-red: var(--fail);
+  --sl-color-red-high: var(--pill-negative-ink);
+
+  /* layout: room for kow's floating bar (64px, 10px from each edge) */
+  --sl-nav-height: 5.25rem;
+  --sl-nav-pad-y: 10px;
+  --sl-nav-pad-x: 10px;
+  --sl-sidebar-width: 17.5rem;
+  --sl-menu-button-size: 44px;
+  --sl-content-width: 46rem;
+  /* type: kow's scale (--fs-*), one calm step between levels instead of Starlight's big jumps */
+  --sl-text-body: 1rem;          /* 16px reading size */
+  --sl-text-body-sm: 0.875rem;
+  --sl-text-code: 0.875rem;
+  --sl-text-h1: 2.25rem;         /* page title, display face */
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.1875rem;
+  --sl-text-h4: 1.0625rem;
+  --sl-text-h5: 1rem;
+  --sl-line-height: 1.65;
+  --sl-line-height-headings: 1.25;
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* kow's backdrop: the scheme's blurred fields, faint, behind the top of the page */
+body::before {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  inset: -30vh -10vw auto; height: 80vh; opacity: 0.35; filter: blur(90px);
+  background:
+    radial-gradient(40% 50% at 20% 50%, var(--backdrop-1), transparent 70%),
+    radial-gradient(40% 50% at 75% 40%, var(--backdrop-2), transparent 70%);
+}
+
+/* header: the floating glass bar */
+header.header { border: 0; background: transparent; }
+header.header > .header {
+  padding: 0 12px 0 8px; border-radius: var(--radius-chrome);
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge), 0 16px 40px -20px rgba(0, 0, 0, 0.6);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header.header > .header { background: var(--glass-bar-fallback); } }
+@media (prefers-reduced-transparency: reduce) { header.header > .header { background: var(--glass-bar-fallback); } }
+.site-title img { height: 44px; }
+.social-icons::after { border-inline-end-color: var(--glass-line); }
+
+/* search: kow's pill */
+site-search button[data-open-modal] {
+  border-radius: var(--radius-control); border: 0; background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line); color: var(--muted);
+  transition: background-color var(--dur-fast) var(--ease-soft);
+}
+site-search button[data-open-modal]:hover { background: var(--glass-select); color: var(--text); }
+site-search dialog { border-radius: var(--radius-panel); background: var(--glass-heavy); border: 1px solid var(--glass-line); -webkit-backdrop-filter: var(--glass-heavy-blur); backdrop-filter: var(--glass-heavy-blur); }
+
+/* sidebar: plain rows, the current one lit like kow's side rail */
+.sidebar-pane { border-inline-end: 1px solid var(--rule); }
+@media (max-width: 49.99rem) { .sidebar-pane { background: var(--ground); } }
+.sidebar-content a { border-radius: var(--radius-item); color: var(--muted); transition: background-color var(--dur-fast) var(--ease-soft), color var(--dur-fast) var(--ease-soft); }
+.sidebar-content a:hover { background: var(--glass-row-hover); color: var(--text); }
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: var(--glass-select); color: var(--text); font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge);
+}
+.sidebar-content .group-label .large { font-size: 0.875rem; font-weight: 600; color: var(--text); }
+.sidebar-content a { font-size: 0.90625rem; }
+.sidebar-content > ul > li > a .large, .starlight-sidebar-topics a { font-size: 0.9375rem; }
+.sidebar-content summary { border-radius: var(--radius-item); }
+
+/* topic switcher (starlight-sidebar-topics): two big rows, the current one lit */
+.starlight-sidebar-topics { gap: 4px; }
+.starlight-sidebar-topics a { border-radius: var(--radius-chrome); padding: 6px; }
+.starlight-sidebar-topics a.starlight-sidebar-topics-current { background: var(--glass-select); box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge); }
+.starlight-sidebar-topics-icon { border-radius: 10px; border-color: var(--glass-line) !important; background: var(--glass); }
+.starlight-sidebar-topics-current .starlight-sidebar-topics-icon { background: var(--accent) !important; color: #000; border-color: transparent !important; }
+
+/* content */
+.sl-markdown-content { color: var(--muted); }
+starlight-toc, mobile-starlight-toc { font-size: 0.875rem; }
+.starlight-aside { font-size: 0.9375rem; }
+.starlight-aside__title { font-size: 0.9375rem !important; }
+.content-panel:first-child { padding-block: 2rem 1.5rem; }
+h1#_top { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: var(--text); }
+.sl-markdown-content :is(h2, h3, h4) { color: var(--text); letter-spacing: -0.015em; font-weight: 650; }
+.sl-markdown-content h2 { padding-top: 0.75rem; }
+.sl-markdown-content strong { color: var(--text); }
+.sl-markdown-content a:not(:where(.not-content *)) { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sl-markdown-content a:not(:where(.not-content *)):hover { color: var(--sl-color-accent-high); }
+.sl-markdown-content :not(pre) > code { border-radius: 6px; padding: 0.1em 0.35em; color: var(--text); }
+.sl-markdown-content table { border-collapse: separate; border-spacing: 0; border-radius: var(--radius-tile); box-shadow: inset 0 0 0 1px var(--surface-line); overflow: hidden; display: table; width: 100%; }
+.sl-markdown-content :is(th, td) { border-bottom: 1px solid var(--surface-line); padding: 0.65rem 0.9rem; }
+.sl-markdown-content tr:last-child td { border-bottom: 0; }
+.sl-markdown-content th { color: var(--text); background: rgba(255, 255, 255, 0.04); font-weight: 600; }
+.sl-markdown-content hr { border-color: var(--rule); }
+
+/* asides: kow's notice, a tint and a hairline, no thick bar */
+.starlight-aside {
+  border: 0; border-radius: var(--radius-tile);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sl-color-asides-border) 35%, transparent);
+}
+
+/* cards and link cards: kow's content Surface */
+.card, .sl-link-card {
+  position: relative; border: 0 !important; border-radius: var(--radius-panel) !important;
+  background: linear-gradient(var(--surface-base), var(--surface-base)), var(--surface-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--surface-line) !important;
+}
+.card::before, .sl-link-card::before {
+  content: ""; position: absolute; left: 1px; right: 1px; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--surface-edge) 14%, var(--surface-edge) 86%, transparent);
+}
+.sl-link-card { transition: box-shadow var(--dur-fast) var(--ease-soft); }
+.sl-link-card:hover { box-shadow: inset 0 0 0 1px var(--glass-edge-hover) !important; }
+.sl-link-card .title { color: var(--text); }
+.card .icon { color: var(--accent); }
+
+/* steps: the numbers in the accent */
+.sl-steps > li::before { background: var(--pill-positive-bg) !important; color: var(--accent) !important; box-shadow: none !important; font-weight: 600; }
+.sl-steps > li::after { background: var(--surface-line) !important; }
+
+/* tabs: kow's segmented pill */
+starlight-tabs [role='tablist'] { border-bottom: 0 !important; gap: 4px; padding: 4px; border-radius: 999px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); width: max-content; max-width: 100%; }
+starlight-tabs [role='tab'] { border: 0 !important; border-radius: 999px; padding: 0.3rem 1rem !important; color: var(--muted) !important; font-weight: 600; }
+starlight-tabs [role='tab'][aria-selected='true'] { background: #fff; color: #000 !important; }
+
+/* right-hand table of contents */
+starlight-toc h2, mobile-starlight-toc h2 { color: var(--text); font-size: var(--sl-text-sm); }
+starlight-toc a { color: var(--muted); }
+starlight-toc a:hover { color: var(--text); }
+starlight-toc a[aria-current='true'] { color: var(--accent); }
+.right-sidebar { border-inline-start-color: var(--rule); }
+
+/* pagination and the page footer */
+.pagination-links a { border-radius: var(--radius-panel); box-shadow: inset 0 0 0 1px var(--surface-line); border: 0; background: linear-gradient(var(--surface-base), var(--surface-base)), var(--surface-fill); }
+.pagination-links a:hover { box-shadow: inset 0 0 0 1px var(--glass-edge-hover); }
+.pagination-links a { font-size: 0.8125rem; color: var(--muted); gap: 0.75rem; padding: 0.875rem 1.125rem; }
+.pagination-links .link-title { color: var(--text); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+
+/* short pages: the content panel fills the screen, so Previous and Next sit at the bottom of the window
+   instead of floating halfway down it */
+.main-pane { display: flex; flex-direction: column; min-height: calc(100dvh - var(--sl-nav-height) - var(--sl-mobile-toc-height)); }
+.main-pane > main { flex: 1; display: flex; flex-direction: column; }
+.main-pane > main > .content-panel:last-child { flex: 1; display: flex; flex-direction: column; }
+.main-pane > main > .content-panel:last-child > .sl-container { flex: 1; display: flex; flex-direction: column; width: 100%; }
+.main-pane > main > .content-panel:last-child > .sl-container > footer { margin-top: auto; padding-top: 3rem; }
+
+:focus-visible { outline-color: var(--accent); }
+
+/* the phone's menu button: a glass pill beside the bar, not a white disc */
+.sl-menu-button {
+  border-radius: var(--radius-control) !important;
+  background: var(--glass-bar); color: var(--text);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge) !important;
+}
+.sl-menu-button:has(~ :popover-open) { background: #fff; color: #000; }

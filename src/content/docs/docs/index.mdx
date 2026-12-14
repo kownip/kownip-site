@@ -1,0 +1,35 @@
+---
+title: kownip docs
+description: Install kownip, add your films and shows, and watch them on every screen.
+tableOfContents: false
+---
+
+import { LinkCard, CardGrid, Aside } from '@astrojs/starlight/components'
+
+kownip is a media server you run yourself. It streams the films and shows on your own drives to every screen in the
+house, as you ripped them. These pages are for the people who run it and watch on it.
+
+<Aside type="caution" title="Pre-alpha">
+There are no releases yet, only an unstable image built from every change. The database layout still changes, and an
+older data folder is not upgraded.
+</Aside>
+
+## Start here
+
+<CardGrid>
+  <LinkCard title="Install" description="Start the kownip server with Docker, on amd64 or arm64." href="/docs/getting-started/install/" />
+  <LinkCard title="First run" description="Create the admin account and sign in." href="/docs/getting-started/first-run/" />
+  <LinkCard title="Add a library" description="Point kownip at a folder of films or shows." href="/docs/getting-started/add-library/" />
+  <LinkCard title="Watch on your screens" description="The web app on a computer or phone, and what is coming." href="/docs/watch/screens/" />
+</CardGrid>
+
+## Run your server
+
+<CardGrid>
+  <LinkCard title="Users and sign-in" description="Passkeys, passwords, your own identity provider, and who sees what." href="/docs/server/users/" />
+  <LinkCard title="Playback and transcoding" description="Remux by default, transcode when a screen needs it, hardware acceleration." href="/docs/server/playback/" />
+  <LinkCard title="Back up and restore" description="Everything kownip knows lives in one folder." href="/docs/server/backup/" />
+  <LinkCard title="Settings reference" description="Every setting, its KOWNIP_ variable and where it is read." href="/docs/configuration/settings/" />
+</CardGrid>
+
+Building on kownip or working on it? See the [developer docs](/docs/dev/).

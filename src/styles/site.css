@@ -1,0 +1,61 @@
+/* The landing page's base: kow's reset and the few pieces every section shares. Values come from the pinned
+   kow tokens (kow/kow.css); nothing here defines a colour of its own. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+code { font-family: var(--mono); font-size: 0.92em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* page frame: one pair of margins on the whole page */
+:root { --m: clamp(16px, 3vw, 40px); --wide: 1280px; }
+.frame { width: min(100% - 2 * var(--m), var(--wide)); margin-inline: auto; }
+
+/* the one button shape: kow's pill control, accent fill for the primary action */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border-radius: var(--radius-control); border: 0;
+  background: var(--accent); color: #000; font: inherit; font-weight: 600; font-size: 16px;
+  text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-soft), scale var(--dur-fast) var(--ease-soft);
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); }
+.btn:active { scale: 0.97; }
+.btn.quiet { background: var(--glass); color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.btn.quiet:hover { background: var(--glass-select); }
+
+/* kow's content Surface: low white fill over the material base, hairline, crisp lit top edge. Never glass. */
+.panel {
+  position: relative;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(var(--surface-base), var(--surface-base)), var(--surface-fill);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+}
+.panel::before {
+  content: ""; position: absolute; left: 1px; right: 1px; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--surface-edge) 14%, var(--surface-edge) 86%, transparent);
+}
+
+/* status pills, kow's: colour only for state */
+.status { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.status.ok { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
+.status.wip { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.status.later { background: var(--pill-neutral-bg); color: var(--muted); }
+
+/* section heading, shared: the logo's face for display sizes, as kow does on its pre-app screens */
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+.kicker { font-size: 14.5px; font-weight: 600; color: var(--accent); transition: color var(--dur-wash) var(--ease-out); }

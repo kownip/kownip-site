@@ -1,0 +1,9 @@
+---
+// Starlight's table of contents, plus a fix for its last entries (see src/scripts/toc-end.ts).
+import Default from '@astrojs/starlight/components/TableOfContents.astro'
+---
+<Default />
+<script>
+  import { tocEnd } from '../../scripts/toc-end'
+  tocEnd()
+</script>

@@ -1,4 +1,10 @@
 ---
+import '../styles/fonts.css'
+import '../styles/kow/kow.css'
+import '../styles/kow/schemes.css'
+import '../styles/site.css'
+import interUrl from '../assets/fonts/inter-latin-wght-normal.woff2?url'
+
 interface Props {
   title: string
   description?: string
@@ -10,9 +16,14 @@ const { title, description = 'kownip: a self-hosted media server.' } = Astro.pro
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:image" content="/og-image.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -21,13 +32,3 @@ const { title, description = 'kownip: a self-hosted media server.' } = Astro.pro
     <slot />
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: light dark;
-    font-family: system-ui, sans-serif;
-  }
-  body {
-    margin: 0;
-  }
-</style>

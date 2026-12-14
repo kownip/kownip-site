@@ -1,0 +1,15 @@
+/* kow's faces (pinned, see kow/PIN.md). Inter for everything; Open Sauce Sans Bold for display only. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Open Sauce Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/open-sauce-sans-bold-latin.woff2') format('woff2');
+}

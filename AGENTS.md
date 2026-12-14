@@ -39,6 +39,20 @@ Astro 7 with Starlight, static output. Node >= 22.23.4 (Astro 7's floor), npm.
 - `npm run build`: `astro check` (types), then the static build. This is the gate.
 - `npm run preview`: serve `dist/`.
 
+## Deploy
+
+Every push to `main` deploys; there is no manual step. `.github/workflows/release.yaml` runs on the kimori
+cluster's ARC runner set `arc-runner-kownip-site`: semantic-release (a GitHub release for `feat`/`fix`), then
+the image (`Dockerfile`: the static build served by unprivileged nginx on 8080, `nginx.conf`) is pushed to
+`ghcr.io/kownip/kownip-site` as `sha-<commit>` and `latest`, and that tag is committed to
+`projects/kownip-site/values.yaml` in github.com/LittleRandom/kimori. ArgoCD there (auto-sync, prune,
+selfHeal) rolls it out in namespace `kownip-site`, served at `kownip.plainrandom.com` (kownip.com has no DNS
+yet). The repo secret `KIMORI_PAT` lets the job push to kimori. Cluster side: kimori's `AGENTS.md`,
+section "kownip-site".
+
+The repo is public and the runners are self-hosted, so fork pull requests need approval before any workflow
+runs. Keep it that way, and keep `pull_request` triggers off the self-hosted runner label.
+
 ## Shared design with kow
 
 Do not import from `../kow` by path: the two repos build and deploy separately. To reuse kow's

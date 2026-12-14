@@ -1,0 +1,117 @@
+# Every push to main: release, build, publish, deploy. The same pipeline as plainrandom.
+#   1. semantic-release cuts a GitHub release when the commits since the last one call for it (feat, fix).
+#   2. The image is built and pushed to ghcr.io/kownip/kownip-site as sha-<commit>, latest, and the version
+#      when step 1 released one.
+#   3. The sha tag is written to projects/kownip-site/values.yaml in github.com/LittleRandom/kimori. ArgoCD
+#      syncs that app (auto-sync, prune, selfHeal), so the cluster rolls out the new image and never drifts
+#      from Git. Every push deploys, not only releases: most changes to this site are docs.
+# Jobs run on the kimori cluster's ARC runner set arc-runner-kownip-site (charts/arc-runner in kimori).
+name: Release and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Two pushes in a row deploy in order; the second never overtakes the first.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  packages: write
+
+env:
+  IMAGE: ghcr.io/kownip/kownip-site
+
+jobs:
+  release:
+    name: Semantic release
+    runs-on: arc-runner-kownip-site
+    outputs:
+      version: ${{ steps.semantic.outputs.version }}
+      published: ${{ steps.semantic.outputs.published }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Semantic release
+        id: semantic
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # The newest tag before and after is the honest signal of whether this run released.
+          BEFORE=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          npx --yes -p semantic-release@24 -p @semantic-release/github@11 semantic-release
+          git fetch --tags --quiet
+          AFTER=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          if [ -n "$AFTER" ] && [ "$AFTER" != "$BEFORE" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "version=${AFTER#v}" >> "$GITHUB_OUTPUT"
+            echo "released $AFTER"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "no release in this run (latest tag is ${AFTER:-none})"
+          fi
+
+  build-and-deploy:
+    name: Build, publish, deploy
+    needs: release
+    runs-on: arc-runner-kownip-site
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Image tags
+        id: tags
+        run: |
+          SHA_TAG="sha-${GITHUB_SHA::7}"
+          TAGS="$IMAGE:$SHA_TAG,$IMAGE:latest"
+          if [ "${{ needs.release.outputs.published }}" = "true" ]; then
+            TAGS="$TAGS,$IMAGE:${{ needs.release.outputs.version }}"
+          fi
+          echo "sha_tag=$SHA_TAG" >> "$GITHUB_OUTPUT"
+          echo "tags=$TAGS" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.tags.outputs.tags }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+
+      - name: Deploy (bump the image tag in kimori)
+        env:
+          KIMORI_PAT: ${{ secrets.KIMORI_PAT }}
+          TAG: ${{ steps.tags.outputs.sha_tag }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${KIMORI_PAT}@github.com/LittleRandom/kimori.git" /tmp/kimori
+          cd /tmp/kimori
+          VALUES=projects/kownip-site/values.yaml
+          sed -i -E "s/^(  tag: ).*/\1${TAG}/" "$VALUES"
+          grep -q "^  tag: ${TAG}$" "$VALUES" || { echo "could not set the tag in $VALUES" >&2; exit 1; }
+          git config user.name "kownip-site CI"
+          git config user.email "ci@kownip.com"
+          git add "$VALUES"
+          if git diff --cached --quiet; then
+            echo "$VALUES is already at $TAG"
+            exit 0
+          fi
+          git commit -m "chore(kownip-site): deploy image ${TAG}" -m "From ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          # kimori also takes other commits while this job runs; rebase onto them. The concurrency group above
+          # keeps this repo's own deploys in order.
+          git pull --rebase --quiet
+          git push --quiet

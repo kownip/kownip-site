@@ -1,0 +1,10 @@
+.git
+.github
+.astro
+.taste-skill
+node_modules
+dist
+design
+docs
+*.md
+!src/**/*.md

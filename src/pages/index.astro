@@ -213,10 +213,10 @@ const faq = [
   -v /path/to/kownip-config:/config \
   -v /path/to/media:/media:ro \
   -e PUID=1000 -e PGID=1000 \
-  ghcr.io/kownip/kownip:unstable</code></pre>
+  ghcr.io/kownip/kownip-server:unstable</code></pre>
         <pre id="pane-compose" role="tabpanel" aria-labelledby="tab-compose" tabindex="0" hidden><code>services:
   kownip:
-    image: ghcr.io/kownip/kownip:unstable
+    image: ghcr.io/kownip/kownip-server:unstable
     ports:
       - "23976:23976"
     volumes:

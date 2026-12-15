@@ -43,14 +43,14 @@ first release. The database layout still changes, and an older config folder is 
        -v /srv/kownip/config:/config \
        -v /path/to/media:/media:ro \
        -e PUID=1000 -e PGID=1000 \
-       ghcr.io/kownip/kownip:unstable
+       ghcr.io/kownip/kownip-server:unstable
      ```
      </TabItem>
      <TabItem label="Compose">
      ```yaml title="compose.yaml"
      services:
        kownip:
-         image: ghcr.io/kownip/kownip:unstable
+         image: ghcr.io/kownip/kownip-server:unstable
          ports:
            - "23976:23976"
          volumes:

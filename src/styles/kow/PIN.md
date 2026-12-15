@@ -15,7 +15,7 @@ separately (see `AGENTS.md`). Do not edit these files here: change them in kow, 
 To re-copy, from this repo's root with the kownip repo beside it:
 
 ```sh
-K=../kownip/kow
+K=../kownip-server/kow
 cp $K/packages/shared/src/tokens/{kow.css,schemes.css} src/styles/kow/
 cp $K/packages/shared/src/assets/fonts/{inter-latin-wght-normal.woff2,open-sauce-sans-bold-latin.woff2,OpenSauceSans-OFL.txt} src/assets/fonts/
 cp $K/design/branding/kit/wordmark/kownip-wordmark-nav.svg $K/design/branding/kit/mark/kownip-mark.svg src/assets/brand/

@@ -11,7 +11,7 @@ import { Steps, Tabs, TabItem, Aside, LinkCard, CardGrid } from '@astrojs/starli
 kownip runs as one container. It reads your media folder and keeps everything it knows in a config folder of its own.
 
 <Aside type="caution" title="Before you start">
-kownip is pre-alpha. The only image is `kn-dev`, built from every change, and there is no `stable` tag until the
+kownip is pre-alpha. The only image tag is `dev`, built from every change, and there is no `stable` tag until the
 first release. The database layout still changes, and an older config folder is not upgraded.
 </Aside>
 
@@ -43,14 +43,14 @@ first release. The database layout still changes, and an older config folder is 
        -v /srv/kownip/config:/config \
        -v /path/to/media:/media:ro \
        -e PUID=1000 -e PGID=1000 \
-       ghcr.io/kownip/kownip-server:kn-dev
+       ghcr.io/kownip/kownip-server:dev
      ```
      </TabItem>
      <TabItem label="Compose">
      ```yaml title="compose.yaml"
      services:
        kownip:
-         image: ghcr.io/kownip/kownip-server:kn-dev
+         image: ghcr.io/kownip/kownip-server:dev
          ports:
            - "23976:23976"
          volumes:

@@ -65,7 +65,7 @@ const yours = [
 ]
 
 const faq = [
-  { q: 'Can I use it today?', a: 'You can run it today, but kownip is pre-alpha: there are no releases yet, only an unstable image built from every change. The database layout still changes, and an older data folder is not upgraded. Keep your media where it is; kownip only reads it.' },
+  { q: 'Can I use it today?', a: 'You can run it today, but kownip is pre-alpha: there are no releases yet, only a development image (kn-dev) built from every change. The database layout still changes, and an older data folder is not upgraded. Keep your media where it is; kownip only reads it.' },
   { q: 'What do I need?', a: 'A machine that runs Docker (amd64 or arm64) and a folder of films or shows. A GPU is optional: software transcoding works without one.' },
   { q: 'Does kownip change my files?', a: 'No. It reads your media folder, and the Docker example mounts it read-only. Films are remuxed into a stream as they play, not re-encoded and stored.' },
   { q: 'Can I keep my other media server?', a: 'Yes. kownip can export your libraries as .strm files, over WebDAV or as an NFS share, so Jellyfin, Emby, Kodi or Plex can play the same files.' },
@@ -213,10 +213,10 @@ const faq = [
   -v /path/to/kownip-config:/config \
   -v /path/to/media:/media:ro \
   -e PUID=1000 -e PGID=1000 \
-  ghcr.io/kownip/kownip-server:unstable</code></pre>
+  ghcr.io/kownip/kownip-server:kn-dev</code></pre>
         <pre id="pane-compose" role="tabpanel" aria-labelledby="tab-compose" tabindex="0" hidden><code>services:
   kownip:
-    image: ghcr.io/kownip/kownip-server:unstable
+    image: ghcr.io/kownip/kownip-server:kn-dev
     ports:
       - "23976:23976"
     volumes:

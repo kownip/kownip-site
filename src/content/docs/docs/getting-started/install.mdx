@@ -42,6 +42,7 @@ first release. A newer build upgrades your database when it starts. You cannot g
      ```sh
      docker run -d --name kownip \
        -p 23976:23976 \
+       -p 23976:23976/udp \
        -v /srv/kownip/config:/config \
        -v /path/to/media:/media:ro \
        -e PUID=1000 -e PGID=1000 \
@@ -55,6 +56,7 @@ first release. A newer build upgrades your database when it starts. You cannot g
          image: ghcr.io/kownip/kownip-server:dev
          ports:
            - "23976:23976"
+           - "23976:23976/udp"
          volumes:
            - /srv/kownip/config:/config
            - /path/to/media:/media:ro
@@ -78,7 +80,7 @@ first release. A newer build upgrades your database when it starts. You cannot g
 
 | | |
 |---|---|
-| **Port** | kownip listens on `23976`. HTTPS on a second port is optional; see the [settings reference](/docs/configuration/settings/). |
+| **Port** | kownip listens on `23976`. The same number for UDP lets the apps [find your server](/docs/server/connect/) at home. HTTPS on a second port is optional; see the [settings reference](/docs/configuration/settings/). |
 | **All state is in `/config`** | The database, the settings file, logs and the transcode cache. Back up that folder. |
 | **Never root** | kownip starts as `PUID`:`PGID` (default `1000:1000`) and gives `/config` to that user. Pick the IDs that can read your media. |
 | **ffmpeg is included** | Transcoding and HDR tone mapping work with no GPU. |

@@ -22,12 +22,12 @@ const devices = [
   },
   {
     id: 'phone', word: 'phone.', label: 'Phone', img: homePhone, state: 'ok', status: 'Available',
-    note: 'The web app fits a phone screen today. A native iPhone and iPad app is in development.',
+    note: 'The web app fits a phone screen today. Native apps for iPhone, iPad and Android are in development.',
     alt: 'The kownip home screen on a phone',
   },
   {
-    id: 'tv', word: 'TV.', label: 'TV', img: homeTv, state: 'later', status: 'Planned',
-    note: 'An Apple TV app comes after the iPhone app. Shown here: the web app at 1080p.',
+    id: 'tv', word: 'TV.', label: 'TV', img: homeTv, state: 'wip', status: 'In development',
+    note: 'Native apps for Apple TV and Android TV are in development. Shown here: the web app at 1080p.',
     alt: 'The kownip home screen at TV size',
   },
 ]
@@ -39,7 +39,7 @@ const features = [
     video: { base: '/video/playback', label: 'A recording of kownip: on a film page, choosing an audio track and subtitles, then pressing Play' },
     alt: 'A film page in kownip: Ratatouille, with its video, audio and subtitle tracks under the Play button',
     points: [
-      { h: 'Not re-encoded', p: 'MP4, MKV and WebM are remuxed on the fly into HLS or DASH. The picture you ripped is the picture you watch.' },
+      { h: 'Not re-encoded', p: 'MP4, MKV and WebM play as they are, or are repacked on the fly. The picture you ripped is the picture you watch.' },
       { h: 'Read from the file', p: 'Video, audio and subtitle tracks come from the file itself. Pick them right on the title page.' },
       { h: 'Converted only when needed', p: 'A screen that cannot play the file gets a transcode, with hardware acceleration when you have it.' },
     ],
@@ -48,28 +48,28 @@ const features = [
     id: 'library', kicker: 'Library', h: 'Your collection, in order.', img: library,
     alt: 'A kownip library: a grid of anime posters with genre filter, find, sort and an A to Z index',
     points: [
-      { h: 'Movies and shows', p: 'One library per folder. kownip scans it on a schedule and fills it in as files arrive.' },
-      { h: 'Matched for you', p: 'Posters, cast and summaries come from TMDB and TVDB once a folder is scanned.' },
+      { h: 'Movies and shows', p: 'One library per folder. kownip scans it when you ask, or on a schedule you choose.' },
+      { h: 'Matched for you', p: 'Posters, cast and summaries come from TMDB or TVDB, with your own free key.' },
       { h: 'Find, filter, sort', p: 'Genre filter, find in library, sort and an A to Z index on every grid.' },
     ],
   },
 ]
 
 const yours = [
-  { h: 'Your data stays home', p: 'Everything kownip knows lives in one folder on your machine: the database, settings, logs and cache. Back it up by copying it.' },
+  { h: 'Your data stays home', p: 'Everything kownip knows lives in one folder on your machine: the database, settings, logs and cache. Stop kownip and copy it to back it up.' },
   { h: 'Sign in your way', p: 'Passkeys or passwords, or your own identity provider: Pocket ID, Authelia, Authentik, Keycloak.' },
-  { h: 'Hardware transcoding', p: 'ffmpeg on NVENC, VAAPI, Quick Sync or VideoToolbox, with HDR tone mapping. Software works with no GPU.' },
-  { h: 'Watch together', p: 'Open a Lounge and everyone in it stays in sync, each on their own screen and account.' },
-  { h: 'Skip the intro', p: 'Intro and credit times from IntroDB, TheIntroDB and AniSkip. Each source is off until you turn it on.' },
+  { h: 'Hardware transcoding', p: 'ffmpeg on VAAPI, Quick Sync or VideoToolbox, and NVENC as an experiment, with HDR tone mapping. Software works with no GPU.' },
+  { h: 'Watch together', p: 'Start a Watch Party and everyone in it stays in sync, each on their own screen and account.' },
+  { h: 'Skip the intro', p: 'kownip finds intros and credits in your episodes by itself. Times from IntroDB, TheIntroDB and AniSkip are optional and off by default.' },
   { h: 'Find what is missing', p: 'Optional: requests, indexers, quality profiles and your download client. Off by default; kownip is a media server first.' },
 ]
 
 const faq = [
-  { q: 'Can I use it today?', a: 'You can run it today, but kownip is pre-alpha: there are no releases yet, only a development image, tagged dev, built from every change. The database layout still changes, and an older data folder is not upgraded. Keep your media where it is; kownip only reads it.' },
-  { q: 'What do I need?', a: 'A machine that runs Docker (amd64 or arm64) and a folder of films or shows. A GPU is optional: software transcoding works without one.' },
-  { q: 'Does kownip change my files?', a: 'No. It reads your media folder, and the Docker example mounts it read-only. Films are remuxed into a stream as they play, not re-encoded and stored.' },
-  { q: 'Can I keep my other media server?', a: 'Yes. kownip can export your libraries as .strm files, over WebDAV or as an NFS share, so Jellyfin, Emby, Kodi or Plex can play the same files.' },
-  { q: 'Which screens can I watch on?', a: 'Any modern web browser, on a computer or a phone, today. A native iPhone and iPad app is in development, and Apple TV comes after it.' },
+  { q: 'Can I use it today?', a: 'You can run it today, but kownip is pre-alpha: there are no releases yet, only a development image, tagged dev, built from every change. A newer build upgrades your database when it starts, and an older build cannot open it after that, so make a backup before you update.' },
+  { q: 'What do I need?', a: 'A machine that runs Docker (amd64 or arm64) and a folder of films or shows. A free TMDB key gives you posters and details. A GPU is optional: software transcoding works without one.' },
+  { q: 'Does kownip change my files?', a: 'Not by itself. The Docker example mounts your media read-only, so it cannot. If you give it write access, an admin can rename or delete files, and the optional downloads are saved there.' },
+  { q: 'Can I keep my other media server?', a: 'Yes. kownip can share your libraries as .strm files, over WebDAV or as a read-only folder on the server, so Jellyfin, Emby, Kodi or Plex can play the same files. Infuse and other Jellyfin apps can sign in to kownip directly.' },
+  { q: 'Which screens can I watch on?', a: 'Any modern web browser, on a computer or a phone, today. Native apps for iPhone, iPad, Apple TV, Android and Android TV are in development. You cannot install them yet.' },
 ]
 ---
 <Base
@@ -148,7 +148,7 @@ const faq = [
           <p data-note={d.id} hidden={i !== 0}><span class={`status ${d.state}`}>{d.status}</span> {d.note}</p>
         ))}
       </div>
-      <p class="others">Already use Jellyfin, Emby, Kodi or Plex? Point them at a <code>.strm</code> export, WebDAV or an NFS share of your kownip libraries.</p>
+      <p class="others">Already use Jellyfin, Emby, Kodi or Plex? Point them at a <code>.strm</code> export, WebDAV or a read-only folder of your kownip libraries.</p>
     </section>
 
     <!-- features: one real screen each, with what to notice -->

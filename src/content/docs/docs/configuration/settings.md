@@ -69,6 +69,8 @@ The image sets two of them for you: `KOWNIP_SERVER_WEB_DIR` and `KOWNIP_TRANSCOD
 | `KOWNIP_SERVER_WEB_DIR` |  | The built web app to serve at /app/. Empty serves no web app. Set at start-up only. |
 | `KOWNIP_SERVER_LOG_LEVEL` | `info` | The process log level. One of `debug`, `info`, `warn`, `error`. |
 | `KOWNIP_SERVER_NAME` |  | The name of this server, shown on the admin dashboard. Empty for no name. |
+| `KOWNIP_LOCAL_DISCOVERY` | `true` | Answer when a kownip app on the same network [searches for a server](/docs/server/connect/). Only devices on a private network get an answer. |
+| `KOWNIP_LOCAL_DISCOVERY_PORT` | `0` | The UDP port of that search; `0` uses the number of the HTTP port. The apps ask on `23976` and `8080`. |
 | `KOWNIP_SERVER_PUBLIC_URL` |  | The address people use to reach this server, such as https://media.example.com. Passkeys and signing in to other apps need an https address with a host name (or localhost); an IP address cannot have passkeys. Empty for none. A change applies at once. |
 | `KOWNIP_SERVER_TRUSTED_PROXIES` | `127.0.0.1, ::1` | IP addresses or ranges (CIDR), one per line. The default trusts this computer (127.0.0.1 and ::1). |
 | `KOWNIP_SERVER_TLS` | `false` | Serve HTTPS and HTTP/2 on a port of its own, with your certificate. The HTTP port stays on. Browsers show a warning, and passkeys do not work, when the browser does not trust the certificate. Applies after a restart. |

@@ -6,6 +6,10 @@ sidebar:
   label: Find your server
 ---
 
+:::note[In development]
+You cannot install [the apps](/docs/watch/apps/) yet. This page describes what is already built.
+:::
+
 The first time you open a kownip app, it looks for your server by itself. Tap the server's name and sign in. You can also
 type the address at any time, for example `192.168.1.10:23976`.
 
@@ -16,10 +20,11 @@ The app does the searching. Your server only listens and answers, so it does no 
 | Way | Port | Works when |
 |---|---|---|
 | Bonjour (mDNS) | UDP `5353` | The server runs directly on the machine or with host networking. |
-| A question on kownip's own port | UDP `23976` | The device is in the same network, and Docker publishes the UDP port. |
+| A question on kownip's own port | UDP `23976` or `8080` | The device is in the same network, and Docker publishes the UDP port. |
 | A look at each address in your network | TCP `23976` or `8080` | The device is in the same network. Nothing to set up. |
 
-The app tries all three. If you gave kownip another HTTP port, the UDP port has the same number.
+The app tries all three. If you gave kownip another HTTP port, the UDP port has the same number, and the app cannot guess it.
+Set **Search port** in the admin portal to `23976`, and the app finds your server again.
 
 ## Docker
 
@@ -72,6 +77,6 @@ To stop your server from answering, turn off **Let apps find this server on the 
   pass mDNS on between the two (often called mDNS repeater or reflector).
 - **Permission.** On an iPhone or iPad, open Settings, then Privacy & Security, then Local Network, and turn kownip on.
 - **Firewall.** Allow TCP and UDP `23976` from your home network on the machine that runs kownip.
-- **Another port.** The app looks at each address only on `23976` and `8080`. With another port, Bonjour or the UDP port must reach the
-  server, or you type the address with its port.
+- **Another port.** The app looks at each address only on `23976` and `8080`. With another port, set
+  **Search port** in the admin portal to `23976`, or type the address with its port.
 - **VPN.** Turn off a VPN on the phone and search again.

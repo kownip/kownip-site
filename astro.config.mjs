@@ -11,6 +11,7 @@ import starlightSidebarTopics from 'starlight-sidebar-topics'
 export default defineConfig({
   site: 'https://kownip.com',
   server: { port: 5175 },
+  redirects: { '/docs/watch/lounge/': '/docs/watch/watch-party/' },
   integrations: [
     starlight({
       title: 'kownip docs',

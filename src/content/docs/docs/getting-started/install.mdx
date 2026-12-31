@@ -12,14 +12,16 @@ kownip runs as one container. It reads your media folder and keeps everything it
 
 <Aside type="caution" title="Before you start">
 kownip is pre-alpha. The only image tag is `dev`, built from every change, and there is no `stable` tag until the
-first release. The database layout still changes, and an older config folder is not upgraded.
+first release. A newer build upgrades your database when it starts. You cannot go back to an older build after that, so
+[make a backup](/docs/server/backup/) before you update.
 </Aside>
 
 ## What you need
 
 - A machine that runs Docker, on **amd64** or **arm64**.
-- A folder of films or shows. kownip only reads it.
+- A folder of films or shows. With the steps below, kownip can only read it.
 - An empty folder for kownip's config: the database, settings, logs and transcode cache.
+- A free [TMDB key](https://www.themoviedb.org/settings/api) for posters and details. You can add it later.
 - Optional: a GPU for hardware transcoding. Software transcoding works without one.
 
 ## Start the server
@@ -80,12 +82,12 @@ first release. The database layout still changes, and an older config folder is 
 | **All state is in `/config`** | The database, the settings file, logs and the transcode cache. Back up that folder. |
 | **Never root** | kownip starts as `PUID`:`PGID` (default `1000:1000`) and gives `/config` to that user. Pick the IDs that can read your media. |
 | **ffmpeg is included** | Transcoding and HDR tone mapping work with no GPU. |
-| **Pin a build** | Every change is also published as `:sha-<7 chars>`, if you want to stay on one. |
+| **Pin a build** | Most builds are also published as `:sha-<7 chars>`, if you want to stay on one. |
 
 ## Hardware transcoding
 
-kownip remuxes files that a screen can play as they are, and transcodes only the ones it cannot. To transcode on a GPU,
-pass the device into the container.
+kownip sends a file as it is when the screen can play it, and transcodes only when it cannot. To transcode on a GPU, pass
+the device into the container.
 
 <Tabs syncKey="gpu">
   <TabItem label="Intel and AMD">
@@ -95,7 +97,7 @@ pass the device into the container.
   ```
   </TabItem>
   <TabItem label="NVIDIA">
-  Needs the NVIDIA container runtime.
+  Needs the NVIDIA container runtime. This method is still experimental.
   ```sh ins="--gpus all"
   docker run -d --name kownip --gpus all \
     ...
@@ -103,7 +105,28 @@ pass the device into the container.
   </TabItem>
 </Tabs>
 
-Then choose the method in the admin portal under **Playback**, or set `KOWNIP_TRANSCODE_HWACCEL`.
+Then turn on **Hardware Acceleration** in the admin portal, under **Playback**, settings, **Transcoding**. See
+[Playback and transcoding](/docs/server/playback/#use-your-gpu).
+
+## Update
+
+[Make a backup](/docs/server/backup/), then get the newest build and start it again. Your config folder stays.
+
+<Tabs syncKey="run">
+  <TabItem label="docker run">
+  ```sh
+  docker pull ghcr.io/kownip/kownip-server:dev
+  docker rm -f kownip
+  ```
+  Then run the same `docker run` command as before.
+  </TabItem>
+  <TabItem label="Compose">
+  ```sh
+  docker compose pull
+  docker compose up -d
+  ```
+  </TabItem>
+</Tabs>
 
 ## Next
 

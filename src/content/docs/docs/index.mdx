@@ -10,8 +10,8 @@ kownip is a media server you run yourself. It streams the films and shows on you
 house, as you ripped them. These pages are for the people who run it and watch on it.
 
 <Aside type="caution" title="Pre-alpha">
-There are no releases yet, only a development image (`:dev`) built from every change. The database layout still changes, and an
-older data folder is not upgraded.
+There are no releases yet, only a development image (`:dev`) built from every change. Things still change and break, so
+[make backups](/docs/server/backup/).
 </Aside>
 
 ## Start here
@@ -20,16 +20,24 @@ older data folder is not upgraded.
   <LinkCard title="Install" description="Start the kownip server with Docker, on amd64 or arm64." href="/docs/getting-started/install/" />
   <LinkCard title="First run" description="Create the admin account and sign in." href="/docs/getting-started/first-run/" />
   <LinkCard title="Add a library" description="Point kownip at a folder of films or shows." href="/docs/getting-started/add-library/" />
-  <LinkCard title="Watch on your screens" description="The web app on a computer or phone, and what is coming." href="/docs/watch/screens/" />
+  <LinkCard title="Watch on your screens" description="The web app today, and the iPhone, Apple TV and Android apps in development." href="/docs/watch/screens/" />
 </CardGrid>
 
 ## Run your server
 
 <CardGrid>
   <LinkCard title="Users and sign-in" description="Passkeys, passwords, your own identity provider, and who sees what." href="/docs/server/users/" />
-  <LinkCard title="Playback and transcoding" description="Remux by default, transcode when a screen needs it, hardware acceleration." href="/docs/server/playback/" />
+  <LinkCard title="Playback and transcoding" description="The original picture when a screen can play it, a conversion when it cannot." href="/docs/server/playback/" />
+  <LinkCard title="Other apps" description="Play your libraries in Infuse, Jellyfin, Emby, Kodi or Plex." href="/docs/server/other-apps/" />
   <LinkCard title="Back up and restore" description="Everything kownip knows lives in one folder." href="/docs/server/backup/" />
   <LinkCard title="Settings reference" description="Every setting, its KOWNIP_ variable and where it is read." href="/docs/configuration/settings/" />
+</CardGrid>
+
+## Get help
+
+<CardGrid>
+  <LinkCard title="Fix playback problems" description="When a title does not play, plays badly, or keeps loading." href="/docs/help/playback-problems/" />
+  <LinkCard title="Report a problem" description="Who to tell, and what to include." href="/docs/help/report/" />
 </CardGrid>
 
 Building on kownip or working on it? See the [developer docs](/docs/dev/).

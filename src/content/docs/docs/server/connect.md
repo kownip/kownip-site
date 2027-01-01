@@ -24,7 +24,7 @@ The app does the searching. Your server only listens and answers, so it does no 
 | A look at each address in your network | TCP `23976` or `8080` | The device is in the same network. Nothing to set up. |
 
 The app tries all three. If you gave kownip another HTTP port, the UDP port has the same number, and the app cannot guess it.
-Set **Search port** in the admin portal to `23976`, and the app finds your server again.
+Set **Search Port** in the admin portal to `23976`, and the app finds your server again.
 
 ## Docker
 
@@ -68,7 +68,7 @@ Anyone in your home network can see your server's name and address, as with a pr
 sign in. An app never joins a server by itself. Before it sends your sign-in to a saved address, it checks that your own server
 answers there: in another network, the same address can be a different machine.
 
-To stop your server from answering, turn off **Let apps find this server on the local network** in the admin portal, or set
+To stop your server from answering, turn off **Let Apps Find This Server on the Local Network** in the admin portal, or set
 `KOWNIP_LOCAL_DISCOVERY=false`. Apps can then still find it by looking at each address, and typing the address always works.
 
 ## The app does not find my server
@@ -78,5 +78,5 @@ To stop your server from answering, turn off **Let apps find this server on the 
 - **Permission.** On an iPhone or iPad, open Settings, then Privacy & Security, then Local Network, and turn kownip on.
 - **Firewall.** Allow TCP and UDP `23976` from your home network on the machine that runs kownip.
 - **Another port.** The app looks at each address only on `23976` and `8080`. With another port, set
-  **Search port** in the admin portal to `23976`, or type the address with its port.
+  **Search Port** in the admin portal to `23976`, or type the address with its port.
 - **VPN.** Turn off a VPN on the phone and search again.

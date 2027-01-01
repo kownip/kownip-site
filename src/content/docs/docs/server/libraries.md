@@ -27,8 +27,8 @@ You choose a schedule for each library:
 | Every so often | `6h`, from one minute to a year |
 | At a fixed time | `0 3 * * *` runs every night at 3:00 (a cron line) |
 
-- To change it, open the menu of the library on the **Library** page and choose **Edit library**.
-- To scan now, choose **Scan library** in the same menu.
+- To change it, open the menu of the library on the **Library** page and choose **Edit Library**.
+- To scan now, choose **Scan Library** in the same menu.
 - Fixed times use the server's time zone. Set it with `KOWNIP_SERVER_TIMEZONE` if the container uses another one.
 
 ## Names kownip understands
@@ -53,15 +53,15 @@ Put the year in the name. Without it, two movies with the same title are easy to
 
 1. Open the library's details on the **Library** page. They list titles without a match, and files that kownip skipped.
 2. Check the name and the year of the file or folder, and fix them.
-3. Scan the library again. Then choose **Refresh metadata** in its menu.
+3. Scan the library again. Then choose **Refresh Metadata** in its menu.
 
 If no title matches at all, check that you saved a [TMDB or TVDB key](/docs/server/metadata/).
 
 ## Rename, delete and remove
 
-- **Rename files** in the library's menu renames files to one clean pattern. It needs a folder kownip can write to.
-- **Remove library** takes the library out of kownip. Your files stay, unless you also tick
-  **Also delete the files from disk**.
+- **Rename Files** in the library's menu renames files to one clean pattern. It needs a folder kownip can write to.
+- **Remove Library** takes the library out of kownip. Your files stay, unless you also tick
+  **Also Delete the Files From Disk**.
 - When a file disappears from the folder, kownip keeps what it knows about it for 30 days. If the file comes back in that
   time, nothing is lost.
 

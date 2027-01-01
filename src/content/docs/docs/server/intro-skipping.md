@@ -40,11 +40,11 @@ A change here needs a restart.
 
 1. Open the episode as an admin.
 2. In the menu of the title, choose **Intro/Credits**.
-3. Choose **Set times** or **Change times**, and save.
+3. Choose **Set Times** or **Change Times**, and save.
 
 Times that you set by hand always win, and a later check does not change them. In the same place you can check one episode
 or the whole series again, and choose whether kownip checks this series by itself.
 
 ## Turn the button off
 
-Each person can hide the button: **Preferences**, **Player**, **Skip intro button**.
+Each person can hide the button: **Preferences**, **Player**, **Skip Intro Button**.

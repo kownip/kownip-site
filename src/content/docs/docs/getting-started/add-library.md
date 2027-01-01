@@ -25,7 +25,7 @@ You can do this later. Without a key, kownip still finds and plays your files, b
 
 ## Add the library
 
-1. In the admin portal, go to **Library** and choose **Add library**.
+1. In the admin portal, go to **Library** and choose **Add Library**.
 2. **Where is it?** Pick the folder, for example `/media/movies`. If you pick a folder that holds several folders, kownip
    can add them as several libraries at once.
 3. **What do you want to call it?** Type a name and choose the type:
@@ -33,7 +33,7 @@ You can do this later. Without a key, kownip still finds and plays your files, b
    - **Series**: shows with seasons and episodes.
 4. **Options.** Choose how often kownip looks for new files. It is **manual** unless you change it, so new files show up
    only after you start a scan. Every 6 hours is a good start.
-5. Choose **Add library**. The titles appear while kownip scans.
+5. Choose **Add Library**. The titles appear while kownip scans.
 
 :::note
 Keep movies and shows in separate folders. A library holds one type.

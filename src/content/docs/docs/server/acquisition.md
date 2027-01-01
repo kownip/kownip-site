@@ -48,7 +48,7 @@ A quality profile, under **Requests**, **Profiles**, says:
 
 ## Requests
 
-People ask for a title from **Search**, and follow it under **My requests**. A request from someone who is not an admin waits
+People ask for a title from **Search**, and follow it under **My Requests**. A request from someone who is not an admin waits
 until an admin approves it on the **Requests** page. To skip that step, change it in the settings of that page.
 
 Problems that people report on a title are under **Requests**, **Issues**.

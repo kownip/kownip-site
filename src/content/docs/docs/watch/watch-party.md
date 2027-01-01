@@ -12,7 +12,7 @@ needs an account on the same kownip server.
 
 1. Open **Watch Party** and create a room. A name is optional.
 2. Invite people: pick them from the list, copy the invite link, or read them the room code.
-3. Play a title. It opens in the room for everyone, and starts when everyone is ready. To stop waiting, choose **Play now**.
+3. Play a title. It opens in the room for everyone, and starts when everyone is ready. To stop waiting, choose **Play Now**.
 
 You can be in one room at a time.
 
@@ -21,12 +21,12 @@ You can be in one room at a time.
 Open **Watch Party** and pick a room from the list, type the room code, or open the invite link.
 
 If you cannot open the library of the title, the host can share that one title with the room. The library must allow it: an
-admin finds this under **Edit library**, **Sharing**.
+admin finds this under **Edit Library**, **Sharing**.
 
 ## During the film
 
 - Play, pause and seeking happen for everyone.
-- If you fall behind, kownip tells you by how much. Choose **Sync now** to catch up, or **Stay here**.
+- If you fall behind, kownip tells you by how much. Choose **Sync Now** to catch up, or **Stay Here**.
 - You can put up to 50 titles in the queue.
 
 ## Room settings
@@ -46,7 +46,7 @@ The host can also make someone else the host, or remove a person.
 
 ## Leave or end it
 
-When the host leaves, the next person becomes the host. **End room** closes it for everyone. A room that nobody uses closes
+When the host leaves, the next person becomes the host. **End Room** closes it for everyone. A room that nobody uses closes
 after 7 days.
 
 To hide Watch Party on one device, turn it off under **Preferences**, **Watch Party**.

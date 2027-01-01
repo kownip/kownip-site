@@ -9,17 +9,17 @@ Give each person an account of their own. Everyone then has their own watch prog
 
 ## Add a person
 
-1. In the admin portal, go to **Users** and choose **Add user**.
+1. In the admin portal, go to **Users** and choose **Add User**.
 2. Type a user name, the name other people see, and a password of at least 12 characters. The user name cannot change later.
 3. Choose the libraries the person may open. **Without a library, they see nothing.**
 4. Save, and give them the address of your server, their user name and the password.
 
-They can change the password under **Preferences**, **Sign-in & security**.
+They can change the password under **Preferences**, **Sign-in & Security**.
 
 ## Admins
 
 An admin can change every setting, sees every library and can add people. Turn on **Admin** when you add the user, or use
-the menu of a person on the **Users** page. The same menu has **Reset password**, and **Disable** to stop someone from
+the menu of a person on the **Users** page. The same menu has **Reset Password**, and **Disable** to stop someone from
 signing in without deleting the account.
 
 ## Let someone in without a password
@@ -30,7 +30,7 @@ hours or 7 days, and is shown to you once. A new link cancels the old one. It is
 ## Passwords and passkeys
 
 A passkey signs you in with your fingerprint, your face or a security key. To add one, go to **Preferences**,
-**Sign-in & security**, **Passkeys**.
+**Sign-in & Security**, **Passkeys**.
 
 Passkeys need an address with a name and HTTPS, such as `https://media.example.com`. They do not work on an IP address.
 Set the address under **Networking**, **Public URL**.
@@ -41,7 +41,7 @@ passwords off, first add a passkey to your own account.
 ## Sign in a TV or another device
 
 1. On the device, enter the address of your server. The device shows a code of six digits.
-2. On a phone or computer where you are signed in, go to **Preferences**, **Sign-in & security**, **Sign in a device**.
+2. On a phone or computer where you are signed in, go to **Preferences**, **Sign-in & Security**, **Sign in a Device**.
 3. Type the code and approve it.
 
 The code works for 10 minutes. Approve only a device that you started yourself.
@@ -51,10 +51,10 @@ The code works for 10 minutes. Approve only a device that you started yourself.
 kownip works with any OpenID Connect provider, for example Pocket ID, Authelia, Authentik or Keycloak. You need a
 **Public URL** first.
 
-1. In the admin portal, go to **Security**, **Sign-in**, **Sign-in providers** and add one.
+1. In the admin portal, go to **Security**, **Sign-in**, **Sign-in Providers** and add one.
 2. Type a label for the button, the issuer URL, the client ID and, if your provider gave you one, the client secret. Save.
 3. Copy the **Redirect URI** that kownip shows into your provider.
-4. Choose **Test connection**, then turn the provider on.
+4. Choose **Test Connection**, then turn the provider on.
 
 Choose what happens when someone without a kownip account signs in this way:
 
@@ -65,7 +65,7 @@ Choose what happens when someone without a kownip account signs in this way:
 | Allow all | kownip makes an account. |
 
 kownip never matches people by email address. A person who already has an account links it under **Preferences**,
-**Sign-in & security**, **Linked accounts**.
+**Sign-in & Security**, **Linked Accounts**.
 
 ## Sign in to other apps with kownip
 

@@ -17,7 +17,7 @@ movement bother you, turn on **reduce transparency** or **reduce motion** there.
 
 Under **Layout** you can:
 
-- show or hide **Continue watching** and the large banner,
+- show or hide **Continue Watching** and the large banner,
 - keep the order of the rows, or choose your own,
 - change the size of the posters,
 - choose the small badges on posters, such as 4K, HDR or the number of unwatched episodes,
@@ -27,9 +27,9 @@ Under **Layout** you can:
 
 Under **Player**:
 
-- **Audio language**: a language, or **Original** for the language a title was made in.
-- **Subtitles**: **Off**, **Foreign audio** (only when you do not understand the audio) or **Always**, and the language.
-- **Subtitle style**: how the text looks. Some files bring a style of their own. You can override it.
+- **Audio Language**: a language, or **Original** for the language a title was made in.
+- **Subtitles**: **Off**, **Foreign Audio** (only when you do not understand the audio) or **Always**, and the language.
+- **Subtitle Style**: how the text looks. Some files bring a style of their own. You can override it.
 
 ## The player
 

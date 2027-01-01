@@ -20,7 +20,7 @@ Start here, then go to the part that fits.
 
 ## kownip says the server is busy
 
-Too many videos are being converted. Wait until someone stops, or raise **Video conversions at once** under **Playback**,
+Too many videos are being converted. Wait until someone stops, or raise **Video Conversions at Once** under **Playback**,
 settings, **Transcoding**. Do not raise it far: the server can run out of memory.
 
 ## It does not start at all
@@ -42,7 +42,7 @@ Turn the subtitles off, set the quality to the original, or try another browser.
 - Or run `docker logs kownip`.
 - The files are in the `logs` folder of your config folder.
 
-For more detail, go to **Settings**, **Diagnostics** and turn on **Debug logging** for an hour. Then play the title again. It
+For more detail, go to **Settings**, **Diagnostics** and turn on **Debug Logging** for an hour. Then play the title again. It
 turns itself off.
 
 Still stuck? [Report the problem](/docs/help/report/).

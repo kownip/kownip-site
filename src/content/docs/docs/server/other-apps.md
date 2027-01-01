@@ -19,7 +19,7 @@ in the admin portal: go to **Library**, open its settings, and choose the **Shar
 
 WebDAV, `.strm` files and the local mount need an access key.
 
-1. Go to **Security**, **Access keys**, and choose **New access key**.
+1. Go to **Security**, **Access Keys**, and choose **New Access Key**.
 2. Give it a name, and choose the user it acts as. The app sees what that user may see.
 3. Copy the secret. kownip shows it once.
 
@@ -30,7 +30,7 @@ To shut an app out, revoke its key. It stops at once.
 Apps made for a Jellyfin server can sign in to kownip.
 
 1. Publish the port when you start the container: add `-p 8096:8096`.
-2. Turn on **Jellyfin apps** in the **Sharing** tab.
+2. Turn on **Jellyfin Apps** in the **Sharing** tab.
 3. In the app, add a Jellyfin server at `http://<host>:8096`. Sign in with your kownip user name and password.
 
 This port has no HTTPS. Use it on your home network only.
@@ -52,7 +52,7 @@ kownip.
    folder. In Docker, mount it into both containers.
 2. In the **Sharing** tab, turn on the export, and set the folder and the access key.
 3. Set **Base URL** to the address at which the other server reaches kownip. If it is empty, kownip uses the public URL.
-4. Under **Files**, choose **All files**. The default writes only the files that kownip streams on demand.
+4. Under **Files**, choose **All Files**. The default writes only the files that kownip streams on demand.
 5. Add the folder as a library in the other server.
 
 kownip updates the folder a few seconds after a change.

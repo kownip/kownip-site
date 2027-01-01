@@ -52,7 +52,7 @@ If the GPU cannot take a video, kownip uses the processor.
 
 ## How many at once
 
-**Video conversions at once** limits transcodes. **Automatic** chooses a number from the memory and the processor of your
+**Video Conversions at Once** limits transcodes. **Automatic** chooses a number from the memory and the processor of your
 server. When the limit is reached, the next person who needs a transcode gets a message. Direct play and direct stream are
 never refused.
 

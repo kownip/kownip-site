@@ -8,7 +8,7 @@ sidebar:
 ## A problem with a title
 
 A wrong poster, a broken file or missing subtitles are for the person who runs your server. Open the title, open its menu
-and choose **Report a problem**. Your admin sees it on the **Issues** page.
+and choose **Report a Problem**. Your admin sees it on the **Issues** page.
 
 ## A problem with kownip itself
 
@@ -33,5 +33,5 @@ Everyone can read an issue. Take out names, addresses, titles and keys before yo
 
 ## The bug button
 
-The development image shows admins a round button, **Report a bug**. It saves the report on your own server only, under **Bug
+The development image shows admins a round button, **Report a Bug**. It saves the report on your own server only, under **Bug
 reports**. Nobody else gets it, so open an issue on GitHub too.

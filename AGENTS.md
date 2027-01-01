@@ -4,7 +4,7 @@ Also read `/Users/littlerandom/development/kownip/AGENTS.md`: it holds the rules
 
 ## Decisions
 
-Before a feature or a redesign, read the list in `docs/decisions/README.md` of the workspace, and the pages that touch
+Before a feature or a redesign, read the list in `kownip-docs/decisions/README.md` of the workspace, and the pages that touch
 your work. Do not build against one: if it is in the way, ask the owner. That README says when a new decision gets a page. Name the decision in the
 pull request ("decision 34"), but never copy or link
 a page here: this repo is public.

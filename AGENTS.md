@@ -1,6 +1,6 @@
 # Notes for agents working in this repo
 
-Also read `/Users/littlerandom/development/kownip/AGENTS.md`: it holds the rules shared by all kownip projects. It points to notes (delegation, git/worktrees/commits) to read when the task needs them.
+Also read `/Users/littlerandom/development/kownip/kownip-server/AGENTS.md`: it holds the rules shared by all kownip projects. It points to notes (delegation, git/worktrees/commits) to read when the task needs them. This host's local setup is in `/Users/littlerandom/development/kownip/AGENTS.md`.
 
 ## Decisions
 
@@ -42,7 +42,7 @@ Astro 7 with Starlight, static output. Node >= 22.23.4 (Astro 7's floor), npm.
 
 ## Commands
 
-- `./dev site` from the `kownip/` repo (port 5175). The launcher runs `npm run dev -- --port 5175`
+- `./dev site` from the `kownip-server/` repo (port 5175). The launcher runs `npm run dev -- --port 5175`
   with `ASTRO_DEV_BACKGROUND=0`: Astro 7 otherwise detaches `astro dev` when an AI agent runs it.
   Running `npm run dev` yourself as an agent has the same problem; set that variable.
 - `npm run build`: `astro check` (types), then the static build. This is the gate.
@@ -55,8 +55,8 @@ cluster's ARC runner set `arc-runner-kownip-site`: semantic-release (a GitHub re
 the image (`Dockerfile`: the static build served by unprivileged nginx on 8080, `nginx.conf`) is pushed to
 `ghcr.io/kownip/kownip-site` as `sha-<commit>` and `latest`, and that tag is committed to
 `projects/kownip-site/values.yaml` in github.com/LittleRandom/kimori. ArgoCD there (auto-sync, prune,
-selfHeal) rolls it out in namespace `kownip-site`, served at `kownip.plainrandom.com` (kownip.com has no DNS
-yet). The repo secret `KIMORI_PAT` lets the job push to kimori. Cluster side: kimori's `AGENTS.md`,
+selfHeal) rolls it out in namespace `kownip-site`, served at `kownip.com` (also
+`kownip.plainrandom.com`; `www` redirects to the apex; DNS in Cloudflare, registrar Porkbun). The repo secret `KIMORI_PAT` lets the job push to kimori. Cluster side: kimori's `AGENTS.md`,
 section "kownip-site".
 
 The repo is public and the runners are self-hosted, so fork pull requests need approval before any workflow

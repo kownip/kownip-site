@@ -22,6 +22,7 @@ Older items that have no GitHub issue yet. **Add nothing here:** new work and ev
    - SharpCompress: archive test fixtures (`LICENSE-SharpCompress.txt`).
    - kaltura nginx-vod-module: vod began as a port of it (vod/reference, vod source comments).
    - Pocket ID: the passkeys and outside sign-in work was ported from it (check how much code, and its licence).
+   - liquid-glass-js (MIT, Armagan Amcalar): the player's liquid glass in kow is a rewrite of what it does.
    - Any other port the audit finds (Sonarr/Radarr parity work, Go-era code), with a decision per item on whether it is a
      code credit or only an inspiration.
    Gate also: each credited project's licence terms are met (notice text, link); the list matches the audit.

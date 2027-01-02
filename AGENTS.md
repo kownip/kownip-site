@@ -15,7 +15,9 @@ kownip-site is the public website at kownip.com: landing page, downloads, news, 
 user docs. It is a static site, deployed on its own. It is not served by moss and does not call
 the moss API.
 
-Work queue: `TODO.md` and `docs/backlog.md` (flow in the git notes).
+Work queue: the open GitHub issues of `kownip/kownip-site` (flow in `.agents/notes/git-and-flow.md` of `kownip-server`). File new work
+and bugs there, with the type Bug, Feature or Task, and claim yours with that repo's `scripts/dev/claim-issue.mjs take 12 --repo kownip/kownip-site`.
+`TODO.md` and `docs/backlog.md` hold older items that have no issue yet: add nothing there.
 
 ## Naming on the site
 

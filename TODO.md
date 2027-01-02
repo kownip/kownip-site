@@ -1,5 +1,8 @@
 # TODO
 
+Older items that have no GitHub issue yet. **Add nothing here:** new work and every bug is an issue in
+`kownip/kownip-site`. When you start on an item, file an issue for it and delete the item in the same change.
+
 1. **Generate the API reference from the moss OpenAPI spec.** Pin a copy of
    `moss/api/openapi.yaml` in `api/` with a `PIN.md` (source commit, how to re-copy), the same
    way kow pins it. Render it with `starlight-openapi` (supports Astro 7 and Starlight 0.43)

@@ -19,6 +19,8 @@ Work queue: the open GitHub issues of `kownip/kownip-site` (flow in `.agents/not
 and bugs there, with the type Bug, Feature or Task, and claim yours with that repo's `scripts/dev/claim-issue.mjs take 12 --repo kownip/kownip-site`.
 `TODO.md` and `docs/backlog.md` hold older items that have no issue yet: add nothing there.
 
+The full check is the skill `sweep` of `kownip-server` (`/sweep site`). Its commit `test(sweep): …` marks what was swept: keep it, never squash it.
+
 ## Naming on the site
 
 The site is user-facing, so it says **kownip** everywhere: "kownip server", "kownip web app".

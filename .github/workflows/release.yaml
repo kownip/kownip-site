@@ -2,10 +2,10 @@
 #   1. semantic-release cuts a GitHub release when the commits since the last one call for it (feat, fix).
 #   2. The image is built and pushed to ghcr.io/kownip/kownip-site as sha-<commit>, latest, and the version
 #      when step 1 released one.
-#   3. The sha tag is written to projects/kownip-site/values.yaml in github.com/LittleRandom/kimori. ArgoCD
+#   3. The sha tag is written to projects/kownip/values.yaml in github.com/LittleRandom/kimori. ArgoCD
 #      syncs that app (auto-sync, prune, selfHeal), so the cluster rolls out the new image and never drifts
 #      from Git. Every push deploys, not only releases: most changes to this site are docs.
-# Jobs run on the kimori cluster's ARC runner set arc-runner-kownip-site (charts/arc-runner in kimori).
+# Jobs run on the kimori cluster's ARC runner set arc-runner-kownip (charts/arc-runner in kimori).
 name: Release and deploy
 
 on:
@@ -30,7 +30,7 @@ env:
 jobs:
   release:
     name: Semantic release
-    runs-on: arc-runner-kownip-site
+    runs-on: arc-runner-kownip
     outputs:
       version: ${{ steps.semantic.outputs.version }}
       published: ${{ steps.semantic.outputs.published }}
@@ -65,7 +65,7 @@ jobs:
   build-and-deploy:
     name: Build, publish, deploy
     needs: release
-    runs-on: arc-runner-kownip-site
+    runs-on: arc-runner-kownip
     steps:
       - uses: actions/checkout@v4
 
@@ -100,7 +100,7 @@ jobs:
         run: |
           git clone --depth 1 "https://x-access-token:${KIMORI_PAT}@github.com/LittleRandom/kimori.git" /tmp/kimori
           cd /tmp/kimori
-          VALUES=projects/kownip-site/values.yaml
+          VALUES=projects/kownip/values.yaml
           sed -i -E "s/^(  tag: ).*/\1${TAG}/" "$VALUES"
           grep -q "^  tag: ${TAG}$" "$VALUES" || { echo "could not set the tag in $VALUES" >&2; exit 1; }
           git config user.name "kownip-site CI"
